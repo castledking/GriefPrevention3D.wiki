@@ -1,0 +1,26 @@
+### GriefPrevention3D Wiki
+
+**Getting Started**
+- [Home](Home)
+- [Getting Started](Getting-Started)
+- [Migration](Migration)
+
+**Features**
+- [Key Features](Key-Features)
+- [3D Subdivisions](Key-Features#3d-subdivisions)
+- [Shaped Claims](Key-Features#shaped-claims)
+- [Nested Subclaims](Key-Features#nested-subclaims)
+- [Visualization Glow](Key-Features#visualization-glow)
+- [Unified `/claim` Handler](Key-Features#unified-command-handler)
+- [Claim Selection](Key-Features#claim-selection)
+- [Boundary Violation Alerts](Administrator-Guide#boundary-violation-alerts)
+
+**Reference**
+- [Commands](Commands)
+- [Permissions](Permissions)
+- [Configuration](Configuration)
+- [API Documentation](API)
+
+**Admin**
+- [Administrator's Guide](Administrator-Guide)
+- [`/makeadmin` and `/makebasic`](Administrator-Guide#converting-claims-between-admin-and-basic)
