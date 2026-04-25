@@ -34,7 +34,7 @@ Teach players the basics in this order:
 3. **Trust someone**: `/trust <player>` while standing inside the claim.
 4. **Expand a claim**: Right-click a corner with the golden shovel, then right-click the new corner.
 
-Once a claim exists, owners can use `/claim trust`, `/claim abandon`, `/claim explosions`, etc. directly, and shift-click corners to enter shaped-mode edits if enabled.
+Once a claim exists, owners can use `/claim trust`, `/claim abandon`, `/claim explosions`, etc. directly, and shift-click boundaries to enter shaped-mode edits if enabled.
 
 ## Verifying It Works
 
