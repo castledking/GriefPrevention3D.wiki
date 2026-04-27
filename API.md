@@ -43,7 +43,7 @@ GriefPrevention3D is hosted on JitPack, which exposes the repo as a public Maven
 </repositories>
 
 <dependency>
-    <groupId>com.github.GriefPrevention</groupId>
+    <groupId>com.github.castledking</groupId>
     <artifactId>GriefPrevention3D</artifactId>
     <version>17.3.6</version>
     <scope>provided</scope>
@@ -60,7 +60,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'com.github.GriefPrevention:GriefPrevention3D:17.3.6'
+    compileOnly 'com.github.castledking:GriefPrevention3D:17.3.6'
 }
 ```
 
@@ -72,13 +72,13 @@ repositories {
 }
 
 dependencies {
-    compileOnly("com.github.GriefPrevention:GriefPrevention3D:17.3.6")
+    compileOnly("com.github.castledking:GriefPrevention3D:17.3.6")
 }
 ```
 
 ### SBT / Leiningen
 
-See the JitPack page for the project: `https://jitpack.io/#GriefPrevention/GriefPrevention3D/`
+See the JitPack page for the project: `https://jitpack.io/#castledking/GriefPrevention3D/`
 
 ### plugin.yml
 
