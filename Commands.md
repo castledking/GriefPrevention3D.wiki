@@ -41,6 +41,7 @@ All permissions below start with `griefprevention.`. For example, "restorenature
 | Command | Description | Alias | Perm |
 |---|---|---|---|
 | `/AdminClaims` | Switches the shovel tool to administrative claims mode. | `/ac` | adminclaims |
+| `/3DAdminClaims` | Switches the shovel to 3D admin claim mode (height-bounded, exact Y coordinates). | `adminclaim3d`, `adminclaims3d`, `3dadminclaim` | adminclaims |
 | `/BasicClaims` | Returns the shovel to basic claims mode. | `/bc` | claims |
 | `/AdminClaimsList` | Lists all administrative claims. | | adminclaims |
 | `/DeleteAllAdminClaims` | Deletes all administrative claims. (Console only.) | | adminclaims |
@@ -68,6 +69,7 @@ All permissions below start with `griefprevention.`. For example, "restorenature
 
 ## Notes
 
+- **`/3dadminclaims`** (and its alias `/aclaim mode admin3d`) is a GP3D addition. It uses the existing `griefprevention.adminclaims` permission. See [Administrator's Guide › 3D Administrative Claims](Administrator-Guide#3d-administrative-claims).
 - **`/makeadmin` and `/makebasic`** are GP3D additions. They require `griefprevention.adminclaims.convert` (default `op`). Use them to move an existing claim between the "basic player-owned" and "administrative" pools without losing trust data. See [Administrator's Guide › Converting Claims](Administrator-Guide#converting-claims-between-admin-and-basic).
 - **`/witherexplosions`** is a GP3D addition. It is gated by `griefprevention.witherexplosions` (default `true`).
 - **`/3dsubdivideclaims`, `/shapedclaims`**, and the shaped-mode variants are GP3D additions. Shaped-mode commands hide themselves when `AllowShapedClaims: false`.
