@@ -19,6 +19,7 @@ This wiki is the reference for server owners moving from upstream GriefPreventio
 - **Nested Subclaims** — subdivisions inside other subdivisions (gated by `AllowNestedSubClaims`).
 - **Glowing Visualizations** for easier-to-see claim borders (gated by `VisualizationGlow`, requires Minecraft 1.19.3+).
 - **Unified Command Handler** — `/claim create`, `/claim trust`, `/claim abandon`, and more, all under one root command (configurable in `alias.yml`).
+- **3D Admin Claims** — free, height-limited admin claims with exact Y bounds (`/3dadminclaims`).
 - **Admin ↔ Basic conversion** via `/makeadmin` and `/makebasic`.
 - **Boundary Violation Alerts** — claim owners are notified when pistons or liquids get blocked at their claim boundary, so they know where to resize or why a flow stopped.
 
