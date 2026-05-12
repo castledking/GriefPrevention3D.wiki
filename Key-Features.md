@@ -31,6 +31,24 @@ Use this command to switch to 3D subdivision mode. Your golden shovel will then 
 
 ---
 
+## 3D Admin Claims
+
+Create free, height-bounded administrative claims with exact Y-level boundaries.
+
+```
+/3dadminclaims
+```
+
+Use this command (or `/aclaim mode admin3d`) to switch to 3D admin claim mode. Unlike regular `Admin` mode which extends claims from the clicked Y down to the world floor, `Admin3D` mode uses the clicked Y coordinates directly as the top and bottom bounds.
+
+- Requires the `griefprevention.adminclaims` permission (same as regular admin claims).
+- Claims are free (no claim blocks consumed) with `null` owner ID.
+- Minimum size and claim block checks are bypassed.
+- Multiple admin 3D claims can be **stacked** at different Y levels within the same X/Z area.
+- Visualization uses a distinct `ADMIN_CLAIM_3D` style (glowstone/pumpkin by default).
+
+---
+
 ## Shaped Claims
 
 Allow non-rectangular, orthogonal polygon parent claims.
@@ -124,6 +142,8 @@ Most claim-local commands that used to require "stand inside the claim, then typ
 
 - With `standalone: true` (default), all the classic standalone commands — `/trust`, `/abandonclaim`, `/trapped`, etc. — are still registered and behave exactly as upstream.
 - With `standalone: false`, **only** `/claim` and `/aclaim` are registered; the per-subcommand standalone entries are ignored. Use this mode if another plugin owns commands like `/trust` and you want to avoid conflicts.
+
+---
 
 ## Wither Explosion Toggle
 
