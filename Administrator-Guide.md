@@ -32,6 +32,26 @@ Administrative claims are reserved areas owned by "the administration" rather th
 
 Use `/adminclaims` to switch to admin-claim mode and `/basicclaims` to switch back.
 
+### 3D Administrative Claims
+
+**GP3D addition. Required permission:** `griefprevention.adminclaims`
+
+3D admin claims extend the admin claims system with exact vertical control. Instead of the standard ground-extension offset (which extends an admin claim from the clicked Y level down to the world floor), `Admin3D` mode uses the **clicked Y coordinates directly** as the vertical bounds of the claim.
+
+- `/3dadminclaims` (aliases: `adminclaim3d`, `adminclaims3d`, `3dadminclaim`) — switch shovel to 3D admin claim mode.
+- `/aclaim mode admin3d` — same via the unified command handler.
+- `/basicclaims` — switch back to normal mode.
+
+**Behavior:**
+
+- Clicked Y levels become the exact top and bottom of the claim — no automatic ground extension.
+- Free to create (no claim blocks consumed) with `null` owner ID (standard admin claims).
+- Minimum size and claim block checks are bypassed (identical to regular `Admin` mode).
+- Multiple 3D admin claims can **stack** at different Y levels inside the same X/Z footprint, useful for multi-floor admin structures.
+- Claim boundary visualization uses the `ADMIN_CLAIM_3D` visual style (glowstone/pumpkin by default) to distinguish 3D admin claims from other claim types.
+
+**Note:** The existing `/adminclaims` (2D) mode continues to work as before. 3D admin claims are an additional tool, not a replacement.
+
 ---
 
 ## Converting Claims Between Admin and Basic
