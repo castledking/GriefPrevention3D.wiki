@@ -14,6 +14,7 @@ This page summarizes what is **new, different, or worth double-checking** when m
 | Area | What | Default |
 |------|------|---------|
 | 3D Subdivisions | `/3dsubdivideclaims` — subclaims with real Y-level bounds | Available always |
+| 3D Admin Claims | `/3dadminclaims` — free, height-bounded admin claims with exact Y bounds. Also `/aclaim mode admin3d`. | Permission-gated (`griefprevention.adminclaims`) |
 | Shaped Claims | `/shapedclaims`, `/shapedclaim` — orthogonal polygon parent claims | **Off** (`AllowShapedClaims: false`) |
 | Nested Subclaims | Subdivisions inside subdivisions | **Off** (`AllowNestedSubClaims: false`) |
 | Visualization Glow | Glowing claim borders (1.19.3+) | **Off** (`VisualizationGlow: false`) |
