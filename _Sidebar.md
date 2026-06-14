@@ -19,6 +19,7 @@
 - [Commands](Commands)
 - [Permissions](Permissions)
 - [Configuration](Configuration)
+- [Placeholders](Placeholders)
 - [API Documentation](API)
 
 **Admin**
