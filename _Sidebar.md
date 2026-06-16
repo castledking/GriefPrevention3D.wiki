@@ -4,6 +4,7 @@
 - [Home](Home)
 - [Getting Started](Getting-Started)
 - [Migration](Migration)
+- [Locale](Locale)
 
 **Features**
 - [Key Features](Key-Features)
