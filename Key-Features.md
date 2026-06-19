@@ -157,8 +157,7 @@ Use this command (or `/aclaim mode admin3d`) to switch to 3D admin claim mode. U
 
 Claim selection is the most ergonomic change in GP3D.
 
-- **Resizing a claim selects it.** After you start a resize with the golden shovel, the claim becomes your "selected claim" for the session.
-- **Creating a 3D subdivision selects it.** The new subdivision is automatically selected so trust commands target it immediately.
+- **Resizing a claim selects it.** After you right-click a claim corner with the golden shovel, the claim becomes your "selected claim" for the session.
 - While a claim is selected, **claim-local commands run against that claim** even if you walk away:
   - `/trust`, `/untrust`, `/containertrust`, `/accesstrust`, `/permissiontrust`
   - `/trustlist`
