@@ -48,6 +48,7 @@ The `%gp3d_trust_level%` placeholder returns a localized string based on the pla
 | `Builder`   | Player has Build trust (can build and break blocks)                   |
 | `Container` | Player has Container trust (can access containers)                    |
 | `Access`    | Player has Access trust (can use doors, buttons, and enter the claim) |
+| `Neighbor`  | Player has Neighbor trust (can create claims nearby)                  |
 | `Untrusted` | Player is inside a claim but has no trust                             |
 | `Unclaimed` | Player is not standing inside a claim                                 |
 
@@ -139,6 +140,7 @@ Messages:
   PlaceholderTrustLevelBuilder: "Builder"
   PlaceholderTrustLevelContainer: "Container"
   PlaceholderTrustLevelAccess: "Access"
+  PlaceholderTrustLevelNeighbor: "Neighbor"
   PlaceholderTrustLevelUntrusted: "Untrusted"
 ```
 
