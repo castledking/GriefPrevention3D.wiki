@@ -6,6 +6,8 @@ This page is the reference for every feature that makes GriefPrevention3D differ
 
 - [3D Subdivisions](#3d-subdivisions)
 - [Shaped Claims](#shaped-claims)
+- [Merge Claims](#merge-claims)
+- [Per-Player Locale](#per-player-locale)
 - [Nested Subclaims](#nested-subclaims)
 - [Visualization Glow](#visualization-glow)
 - [Unified Command Handler](#unified-command-handler)
@@ -66,6 +68,70 @@ The plugin enforces the orthogonal rule in the interaction model — diagonal pl
 - Shaped-only helper behavior stays dormant and falls back to basic mode.
 
 See also: [Administrator's Guide](Administrator-Guide) for how shaped claims interact with admin tools.
+
+---
+
+## Merge Claims
+
+Merge two of your top-level claims into a single larger claim. The resulting claim captures both original areas plus everything in between.
+
+### Method 1 — `/mergeclaims` (Simple)
+
+1. Stand in the **first claim** and run `/mergeclaims`.
+2. Walk or fly to your **second claim**.
+3. Run `/mergeclaims` again or **right-click** with your golden shovel on the second claim.
+
+Both claims and the area between them are combined into one claim. Subdivisions from the second claim are moved into the merged claim automatically.
+
+### Method 2 — Shaped Path Merge
+
+While in shaped claims mode (`/shapedclaims`), you can reshape a claim so its boundary extends toward and overlaps another claim you own. The claims merge automatically, keeping the connecting path you shaped as part of the resulting claim.
+
+1. Enable shaped claims: `AllowShapedClaims: true` in config.yml.
+2. Run `/shapedclaims` to enter shaped mode.
+3. Extend a corridor or path from your first claim toward the second using the shaped editing tools.
+4. When the extension overlaps or touches the other claim, the merge happens automatically.
+
+The result is a single non-rectangular claim that includes both original rectangles plus the path you drew between them.
+
+### Limitations
+
+- Both claims must be in the same world.
+- Both claims must be owned by you (or you must have edit permission).
+- Only top-level claims can be merged (subdivisions are moved automatically).
+- Merged claims consume additional claim blocks for the area between them.
+- Overlapping another player's claim blocks the merge and shows a conflict zone.
+
+### Command
+
+```
+/mergeclaims
+/mergeclaim
+```
+
+Permission: `griefprevention.mergeclaims` (default: `true`).
+
+---
+
+## Per-Player Locale
+
+GriefPrevention3D can send messages in the player's own language based on their Minecraft client locale — no administrator effort required.
+
+```yaml
+# config.yml
+GriefPrevention:
+  PerPlayerLocale: true   # enabled by default
+```
+
+When enabled:
+- Players with a **Spanish** client locale (`es_*`) receive Spanish messages.
+- Players with a **Portuguese** client locale (`pt_*`) receive Brazilian Portuguese messages.
+- Players with any other locale (including English) receive messages in the server's configured language (`GriefPrevention.Locale`, default `en`).
+- Console output always uses the server's configured language.
+
+No additional locale files need to be copied — the plugin bundles all supported translations. Disable with `PerPlayerLocale: false` to revert to the old behavior where every player sees the same language.
+
+See [Locale](Locale) for details on configuring locale files and the full language setup.
 
 ---
 
@@ -268,4 +334,5 @@ Small behavior improvements worth knowing:
 - **`/expandclaim` on shaped segments** operates on the segmented subsection rather than the whole side, when a shift-click segment marker exists.
 - **Selected-claim commands**: resize-oriented command variants respect the current selection context instead of only the player's block position.
 - **Temporary basic-mode segment previews**: shift-clicking a claim boundary in basic claims mode creates a temporary segment preview for convenience. These previews do not persist across visualization refreshes and disappear if the player does nothing with them. Only deliberate `/shapedclaim` shift-click segmentation persists to the claim.
+- **Per-Player Locale**: Enabled by default (`PerPlayerLocale: true`). Players with a Spanish or Portuguese client locale receive messages in their language automatically, while others use the server's configured locale. See [Per-Player Locale](#per-player-locale).
 - **Older-version compatibility fixes** shipped for `COPPER_GOLEM_STATUES`, `CHAINS`, and chain-material lookups.
