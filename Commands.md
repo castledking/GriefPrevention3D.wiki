@@ -8,30 +8,34 @@ All permissions below start with `griefprevention.`. For example, "restorenature
 
 | Command | Description | Alias | Perm |
 |---|---|---|---|
-| `/AbandonClaim` | Deletes the claim you're standing in (or selected). | | claims |
-| `/AbandonTopLevelClaim` | Deletes a claim and all its subdivisions. | | claims |
+| `/AbandonClaim` | Deletes the claim you're standing in (or selected). | | abandonclaim |
+| `/AbandonTopLevelClaim` | Deletes a claim and all its subdivisions. | | abandontoplevelclaim |
 | `/AbandonAllClaims` | Deletes all of your claims. | | abandonallclaims |
-| `/ClaimExplosions` | Toggles if explosions are allowed in the claim. | `/claimexplosion` | claims |
+| `/ClaimExplosions` | Toggles if explosions are allowed in the claim. | `/claimexplosion` | claimexplosions |
 | `/WitherExplosions` | Toggles if wither explosions may damage blocks in the claim. | `/witherexplosion` | witherexplosions |
-| `/Trust` | Gives another player permission to build in your claim. | `/tr` | claims |
-| `/UnTrust` | Revokes any permissions granted to a player in your claim. | `/ut` | claims |
-| `/AccessTrust` | Gives a player permission to use your buttons, levers, and beds. | `/at` | claims |
-| `/ContainerTrust` | Gives a player permission to use buttons, levers, beds, crafting gear, containers, and animals. | `/ct` | claims |
-| `/PermissionTrust` | Grants a player permission to share their permission level with others. | `/pt`, `/managetrust` | claims |
-| `/TrustList` | Lists the permissions for the claim you're standing in (or selected). Shows inherited permissions too. | | claims |
-| `/SubdivideClaims` | Switches your shovel to subdivision mode. | `/sc`, `/subdivideclaim` | claims |
-| `/3DSubdivideClaims` | Switches your shovel to 3D subdivision mode (Y-bounded subclaims). | `/3dsubdivideclaim` | claims |
-| `/ShapedClaims` | Switches your shovel to shaped-claim mode (orthogonal polygon claims). Requires `AllowShapedClaims: true`. | `/shapedclaim` | claims |
-| `/RestrictSubclaim` | Restricts a subclaim so it inherits no permissions from the parent. If run in a top-level claim, restricts all its subdivisions at once. | `/rsc` | claims |
-| `/BasicClaims` | Puts your shovel back in basic claims mode. | `/bc` | claims |
-| `/ExtendClaim` | Resizes the claim you're standing in (or selected) by pushing its boundary in the direction you're facing. | `/expandclaim`, `/resizeclaim` | claims |
+| `/Trust` | Gives another player permission to build in your claim. Type `neighbor` grants neighbor trust (bypasses minimum distance). | `/tr` | trust |
+| `/UnTrust` | Revokes any permissions granted to a player in your claim. | `/ut` | untrust |
+| `/AccessTrust` | Gives a player permission to use your buttons, levers, and beds. | `/at` | accesstrust |
+| `/ContainerTrust` | Gives a player permission to use buttons, levers, beds, crafting gear, containers, and animals. | `/ct` | containertrust |
+| `/PermissionTrust` | Grants a player permission to share their permission level with others. | `/pt`, `/managetrust` | permissiontrust |
+| `/NeighborTrust` | Grants a player neighbor trust, allowing them to bypass minimum distance checks for your claims. | `/distancetrust` | neighbortrust |
+| `/TrustList` | Lists the permissions for the claim you're standing in (or selected). Shows inherited permissions and neighbor trust. | | claims |
+| `/SubdivideClaims` | Switches your shovel to subdivision mode. | `/sc`, `/subdivideclaim` | subdivideclaims |
+| `/3DSubdivideClaims` | Switches your shovel to 3D subdivision mode (Y-bounded subclaims). | `/3dsubdivideclaim`, `/3dsc`, `/sc3d` | 3dsubdivideclaims |
+| `/ShapedClaims` | Switches your shovel to shaped-claim mode (orthogonal polygon claims). Requires `AllowShapedClaims: true`. | `/shapedclaim` | shapedclaims |
+| `/RestrictSubclaim` | Restricts a subclaim so it inherits no permissions from the parent. If run in a top-level claim, restricts all its subdivisions at once. | `/rsc` | restrictsubclaim |
+| `/BasicClaims` | Puts your shovel back in basic claims mode. | `/bc` | basicclaims |
+| `/ExtendClaim` | Resizes the claim you're standing in (or selected) by pushing its boundary in the direction you're facing. | `/expandclaim`, `/resizeclaim` | extendclaim |
+| `/MergeClaims` | Merges two of your claims into a single larger claim. Run once in the first claim, then again in the second. Can also right-click with golden shovel to finish. | `/mergeclaim` | mergeclaims |
+| `/ClaimDistanceCheck` | Shows the configured minimum distance between claims and lists nearby claims. | `/checkclaimdistance` | checkclaimdistance |
+| `/ClaimDistanceToggle` | Toggles whether all players can bypass minimum distance checks for the claim you're standing in. | `/toggleclaimdistance` | toggleclaimdistance |
 | `/BuyClaimBlocks` | Converts server currency to claim blocks. | `/buyclaim` | buysellclaimblocks |
 | `/SellClaimBlocks` | Converts claim blocks to server currency. | | buysellclaimblocks |
 | `/GivePet` | Gives away a tamed animal. | | givepet |
-| `/ClaimsList` | Lists your claims and claim-block totals. | `/claimlist`, `/listclaims` | claims |
+| `/ClaimsList` | Lists your claims and claim-block totals. | `/claimlist`, `/listclaims` | claimslist |
 | `/IgnorePlayer` | Ignores a player's chat messages. | `/ignore` | ignore |
 | `/UnIgnorePlayer` | Un-ignores a player's chat messages. | `/unignore` | ignore |
-| `/IgnoredPlayerList` | Lists all players currently ignored. | `/ignores`, `/ignored`, `/ignorelist`, `/ignoredlist` | ignore |
+| `/IgnoredPlayerList` | Lists all players currently ignored. | `/ignores`, `/ignored`, `/ignorelist`, `/ignoredlist`, `/listignores`, `/listignored`, `/ignoring` | ignore |
 | `/Trapped` | Gets you out of a claim you're stuck inside. | | trapped |
 | `/UnlockDrops` | Allows other players to pick up items you dropped when you died. | | unlockdrops |
 | `/CheckClaimExpiry` | View claim expiration details for a player. | | checkclaimexpiry |
