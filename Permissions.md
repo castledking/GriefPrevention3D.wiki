@@ -40,6 +40,7 @@ All permissions below are **children of `griefprevention.claims`** in `plugin.ym
 | `griefprevention.claimexplosions` | `/claimexplosions` | Toggle explosions in a claim. |
 | `griefprevention.checkclaimexpiry` | `/checkclaimexpiry` | View claim expiration details. |
 | `griefprevention.shapedclaims` | `/shapedclaims` | Switch to shaped (non-rectangular) claims mode. |
+| `griefprevention.mergeclaims` | `/mergeclaims`, `/mergeclaim` | Merge two of your claims into one. |
 | `griefprevention.3dsubdivideclaims` | `/3dsubdivideclaims` | Switch to 3D subdivision mode. |
 | `griefprevention.buysellclaimblocks` | `/buyclaimblocks`, `/sellclaimblocks` | Buy/sell claim blocks for currency. |
 | `griefprevention.witherexplosions` | `/witherexplosions` | Toggle wither explosions in a claim. |
