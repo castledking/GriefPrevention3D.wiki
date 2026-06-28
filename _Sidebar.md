@@ -10,6 +10,7 @@
 - [Key Features](Key-Features)
 - [3D Subdivisions](Key-Features#3d-subdivisions)
 - [Shaped Claims](Key-Features#shaped-claims)
+- [Merge Claims](Key-Features#merge-claims)
 - [Nested Subclaims](Key-Features#nested-subclaims)
 - [Visualization Glow](Key-Features#visualization-glow)
 - [Unified `/claim` Handler](Key-Features#unified-command-handler)
