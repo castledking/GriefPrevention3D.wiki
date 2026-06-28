@@ -1,27 +1,45 @@
 # Locale System
 
-GriefPrevention3D supports localized messages via YAML locale files. The plugin loads messages based on the `GriefPrevention.Locale` config setting.
+GriefPrevention3D supports localized messages via YAML locale files. The plugin loads messages based on the `GriefPrevention.Locale` config setting, and can also send messages in a player's own language with per-player locale support.
 
 ## Quick Start
 
-1. Set your locale in `config.yml`:
-   ```yaml
-   GriefPrevention:
-     Locale: es
-   ```
+### Server Language
 
-2. Copy the desired locale file from `Lang/` to the data folder root:
-   ```
-   GriefPreventionData/
-     Lang/
-       messages_en.yml      <- bundled reference copies (refreshed on restart)
-       messages_es.yml
-       messages_pt_BR.yml
-     messages_es.yml         <- your active locale file (copied here by you)
-     config.yml
-   ```
+To change the server's default language, set the locale code in `config.yml`:
 
-3. Restart the server or run `/greload`.
+```yaml
+GriefPrevention:
+  Locale: es
+```
+
+Then either:
+
+- **Copy** the desired locale file from the `Lang/` folder to the data folder root:
+  ```
+  GriefPreventionData/
+    Lang/
+      messages_en.yml      <- bundled reference copies (refreshed on restart)
+      messages_es.yml
+      messages_pt_BR.yml
+    messages_es.yml         <- your active locale file (copied here by you)
+    config.yml
+  ```
+
+- **Or** just set `Locale:` in config.yml and delete or move any old `messages_*.yml` files — the plugin will extract the matching locale file automatically on the next restart or `/greload`.
+
+Restart the server or run `/greload`.
+
+### Per-Player Language (Automatic)
+
+Players with a Spanish or Portuguese Minecraft client locale will receive messages in their language automatically — no configuration needed. This is enabled by default with:
+
+```yaml
+GriefPrevention:
+  PerPlayerLocale: true
+```
+
+See [Per-Player Locale](Key-Features#per-player-locale) for details.
 
 ## File Locations
 
@@ -67,9 +85,10 @@ On every startup, the plugin compares your deployed locale file against the bund
 ## Adding a New Locale
 
 1. Create `messages_{locale}.yml` in the JAR's resource path (under `src/main/resources/`)
-2. Add the locale to `BUNDLED_LOCALE_FILES` in `DataStore.java`
-3. Add locale entries to `startups.txt` (e.g., `fr1[...`, `fr2[...`, `fr3[...`)
-4. The plugin will extract it to `Lang/` on next restart
+2. Add the locale code to `SUPPORTED_LOCALE_CODES` in `MessageLocalization.java`
+3. Add the filename to `BUNDLED_LOCALE_FILES` in `MessageLocalization.java`
+4. Add locale entries to `startups.txt` (e.g., `fr1[...`, `fr2[...`, `fr3[...`)
+5. The plugin will extract it to `Lang/` on next restart
 
 ## Editing Messages
 
