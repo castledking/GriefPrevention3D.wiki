@@ -12,6 +12,7 @@ This page is the reference for every feature that makes GriefPrevention3D differ
 - [Visualization Glow](#visualization-glow)
 - [Unified Command Handler](#unified-command-handler)
 - [Wither Explosion Toggle](#wither-explosion-toggle)
+- [Per-Claim PvP Toggle](#per-claim-pvp-toggle)
 - [Minimum Distance Between Claims](#minimum-distance-between-claims)
 - [Neighbor Trust](#neighbor-trust)
 - [Claim Selection](#claim-selection)
@@ -202,6 +203,52 @@ Toggle whether wither explosions may damage blocks inside a specific claim.
 ```
 
 Works the same way as `/claimexplosions` — stand in (or have selected) the claim, run the command. Gated by `griefprevention.witherexplosions` (default: `true`).
+
+---
+
+## Per-Claim PvP Toggle
+
+Toggle whether PvP is enabled inside a specific claim or subdivision.
+
+```
+/claimpvp <true|false> confirm
+```
+
+Also available as `/claim pvp <true|false> confirm` through the unified command handler.
+
+### Configuration
+
+PvP toggling is disabled by default and can be enabled independently for main claims and subdivisions:
+
+```yaml
+# config.yml
+GriefPrevention:
+  Claims:
+    PvPToggle:
+      Claim:
+        Enabled: true
+        Price: 0.0
+      Subdivision:
+        Enabled: true
+        Price: 0.0
+        DefaultState: INHERIT
+```
+
+- **`Claim.Enabled`**: Whether players can toggle PvP in top-level claims (default: `false`)
+- **`Claim.Price`**: Cost to toggle PvP in top-level claims (requires Vault, default: `0.0`)
+- **`Subdivision.Enabled`**: Whether players can toggle PvP in subdivisions (default: `false`)
+- **`Subdivision.Price`**: Cost to toggle PvP in subdivisions (requires Vault, default: `0.0`)
+- **`Subdivision.DefaultState`**: How new subdivisions inherit PvP state — `INHERIT` (from parent claim) or `DEFAULT` (uses the subdivision's own setting)
+
+### Usage
+
+1. Stand in (or have selected) the claim you want to modify.
+2. Run `/claimpvp true confirm` to enable PvP, or `/claimpvp false confirm` to disable it.
+3. If a price is configured, the command checks for Vault and withdraws the fee from your balance before applying the change.
+
+### Persistence
+
+The PvP state is persisted across server restarts in both flatfile and database storage.
 
 ---
 
