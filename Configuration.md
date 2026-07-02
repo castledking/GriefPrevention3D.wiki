@@ -79,6 +79,31 @@ Enforces a minimum distance in blocks between top-level claims to prevent claim 
 - Claim creation is blocked with a denial message identifying the nearby claim owner and the configured distance.
 - The conflicting claim's boundary is visualized as a `CONFLICT_ZONE` (visible from afar, especially with `VisualizationGlow: true`).
 
+### `Claims.PvPToggle`
+
+```yaml
+GriefPrevention:
+  Claims:
+    PvPToggle:
+      Claim:
+        Enabled: false
+        Price: 0.0
+      Subdivision:
+        Enabled: false
+        Price: 0.0
+        DefaultState: INHERIT
+```
+
+Configures per-claim PvP toggling with optional Vault economy integration.
+
+- **`Claim.Enabled`**: Whether players can toggle PvP in top-level claims (default: `false`)
+- **`Claim.Price`**: Cost to toggle PvP in top-level claims (requires Vault, default: `0.0`)
+- **`Subdivision.Enabled`**: Whether players can toggle PvP in subdivisions (default: `false`)
+- **`Subdivision.Price`**: Cost to toggle PvP in subdivisions (requires Vault, default: `0.0`)
+- **`Subdivision.DefaultState`**: How new subdivisions inherit PvP state — `INHERIT` (from parent claim) or `DEFAULT` (uses the subdivision's own setting)
+
+See [Key Features › Per-Claim PvP Toggle](Key-Features#per-claim-pvp-toggle) for usage details.
+
 **Bypassing minimum distance with neighbor trust:**
 
 Specific players can be granted neighbor trust to bypass the distance check:
