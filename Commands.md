@@ -13,6 +13,7 @@ All permissions below start with `griefprevention.`. For example, "restorenature
 | `/AbandonAllClaims` | Deletes all of your claims. | | abandonallclaims |
 | `/ClaimExplosions` | Toggles if explosions are allowed in the claim. | `/claimexplosion` | claimexplosions |
 | `/WitherExplosions` | Toggles if wither explosions may damage blocks in the claim. | `/witherexplosion` | witherexplosions |
+| `/ClaimPvp` | Toggles if PvP is enabled in the claim. | | claims |
 | `/Trust` | Gives another player permission to build in your claim. Type `neighbor` grants neighbor trust (bypasses minimum distance). | `/tr` | trust |
 | `/UnTrust` | Revokes any permissions granted to a player in your claim. | `/ut` | untrust |
 | `/AccessTrust` | Gives a player permission to use your buttons, levers, and beds. | `/at` | accesstrust |
