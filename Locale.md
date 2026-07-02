@@ -81,6 +81,16 @@ On every startup, the plugin compares your deployed locale file against the bund
 | `en` | English |
 | `es` | Spanish |
 | `pt_BR` | Brazilian Portuguese |
+| `fr_FR` | French |
+| `de_DE` | German |
+| `ru_RU` | Russian |
+| `zh_CN` | Chinese |
+| `ja_JP` | Japanese |
+| `ms_MY` | Malay |
+| `pl_PL` | Polish |
+| `tr_TR` | Turkish |
+| `uk_UA` | Ukrainian |
+| `en_PT` | Pirate Speak |
 
 ## Adding a New Locale
 
