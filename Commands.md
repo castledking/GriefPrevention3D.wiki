@@ -43,8 +43,8 @@ All permissions below start with `griefprevention.`. For example, "restorenature
 
 ## Admin Commands
 
-| Command | Description | Alias 
-|---|---|---|---|
+| Command | Description | Alias | Perm
+|---|---|---|
 | `/AdminClaims` | Switches the shovel tool to administrative claims mode. | `/ac` | adminclaims |
 | `/3DAdminClaims` | Switches the shovel to 3D admin claim mode (height-bounded, exact Y coordinates). | `adminclaim3d`, `adminclaims3d`, `3dadminclaim` | adminclaims |
 | `/BasicClaims` | Returns the shovel to basic claims mode. | `/bc` | claims |
