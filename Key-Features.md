@@ -362,7 +362,7 @@ Claim selection is the most ergonomic change in GP3D.
   - `/transferclaim`
   - `/checkclaimexpiry`
   - `/restrictsubclaim`
-  - `/claimexplosions`, `/claimwitherexplosions`
+  - `/claimexplosions`, `/witherexplosions`
   - `/extendclaim`
 - This solves the common UX complaint that 1x1x1 3D subdivisions were hard to access — now selecting/resizing a claim is a real gateway into claim management.
 
