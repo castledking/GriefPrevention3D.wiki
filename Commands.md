@@ -43,7 +43,7 @@ All permissions below start with `griefprevention.`. For example, "restorenature
 
 ## Admin Commands
 
-| Command | Description | Alias | Perm |
+| Command | Description | Alias 
 |---|---|---|---|
 | `/AdminClaims` | Switches the shovel tool to administrative claims mode. | `/ac` | adminclaims |
 | `/3DAdminClaims` | Switches the shovel to 3D admin claim mode (height-bounded, exact Y coordinates). | `adminclaim3d`, `adminclaims3d`, `3dadminclaim` | adminclaims |
@@ -68,6 +68,7 @@ All permissions below start with `griefprevention.`. For example, "restorenature
 | `/Separate` | Forces two players to ignore each other in chat. | | separate |
 | `/UnSeparate` | Reverses `/separate`. | | separate |
 | `/GPReload` | Reloads GriefPrevention's configuration settings. | | reload |
+| `/GPDebug` | Toggles debug mode. | | debug
 | `/ClaimsList <player>` | Lists information about another player's claim blocks and claims. | | claimslistother |
 | `/ClaimBook` | Gives a player the "How to Claim Land" manual. | | claimbook |
 | `/UnlockDrops <player>` | Unlocks drops for another player. | | unlockothersdrops |
