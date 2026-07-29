@@ -43,35 +43,35 @@ All permissions below start with `griefprevention.`. For example, "restorenature
 
 ## Admin Commands
 
-| Command | Description | Alias | Perm
-|---|---|---|
-| `/AdminClaims` | Switches the shovel tool to administrative claims mode. | `/ac` | adminclaims |
-| `/3DAdminClaims` | Switches the shovel to 3D admin claim mode (height-bounded, exact Y coordinates). | `adminclaim3d`, `adminclaims3d`, `3dadminclaim` | adminclaims |
-| `/BasicClaims` | Returns the shovel to basic claims mode. | `/bc` | claims |
-| `/AdminClaimsList` | Lists all administrative claims. | | adminclaims |
-| `/DeleteAllAdminClaims` | Deletes all administrative claims. (Console only.) | | adminclaims |
-| `/TransferClaim` | Converts an administrative claim to a private claim. | `/giveclaim` | transferclaim |
-| `/MakeAdmin` | Converts the basic claim you're standing in to an administrative claim. | | adminclaims.convert |
-| `/MakeBasic` | Converts the administrative claim you're standing in to a basic claim you own. | | adminclaims.convert |
-| `/IgnoreClaims` | Toggles ignore-claims mode for admin overrides. | `/ic` | ignoreclaims |
-| `/DeleteClaim` | Deletes the claim you're standing in, even if it's not yours. | | deleteclaims |
-| `/DeleteAllClaims` | Deletes all of another player's claims. | | deleteclaims |
-| `/DeleteClaimsInWorld` | Deletes all claims in a world. (Console only.) | `/deleteallclaimsinworld`, `/clearclaimsinworld` | deleteclaimsinworld |
-| `/DeleteUserClaimsInWorld` | Deletes all non-admin claims in a world. (Console only.) | `/deletealluserclaimsinworld`, `/clearuserclaimsinworld` | deleteclaimsinworld |
-| `/AdjustBonusClaimBlocks` | Adds or subtracts bonus claim blocks for a player (or group with `[bracketed]` syntax). | `/acb` | adjustclaimblocks |
-| `/AdjustBonusClaimBlocksAll` | Adds or subtracts bonus claim blocks for all online players. | `/acball` | adjustclaimblocks |
-| `/SetAccruedClaimBlocks` | Updates a player's accrued claim-block total. | `/scb` | adjustclaimblocks |
-| `/RestoreNature` | Switches the shovel tool to restoration mode. | `/rn` | restorenature |
-| `/RestoreNatureAggressive` | Switches the shovel to aggressive restoration mode. | `/rna` | restorenatureaggressive |
-| `/RestoreNatureFill` | Switches the shovel to fill mode. | `/rnf` | restorenatureaggressive |
-| `/SoftMute` | Toggles whether a player's messages reach only other soft-muted players. | | softmute |
-| `/Separate` | Forces two players to ignore each other in chat. | | separate |
-| `/UnSeparate` | Reverses `/separate`. | | separate |
-| `/GPReload` | Reloads GriefPrevention's configuration settings. | | reload |
-| `/GPDebug` | Toggles debug mode. | | debug
-| `/ClaimsList <player>` | Lists information about another player's claim blocks and claims. | | claimslistother |
-| `/ClaimBook` | Gives a player the "How to Claim Land" manual. | | claimbook |
-| `/UnlockDrops <player>` | Unlocks drops for another player. | | unlockothersdrops |
+| Command                      | Description                                                                               | Alias                                                    | Perm                    |
+| ---------------------------- | ----------------------------------------------------------------------------------------- | -------------------------------------------------------- | ----------------------- |
+| `/AdminClaims`               | Switches the shovel tool to administrative claims mode.                                   | `/ac`                                                    | adminclaims             |
+| `/3DAdminClaims`             | Switches the shovel to 3D admin claim mode (height-bounded, exact Y coordinates).         | `/adminclaim3d`, `/adminclaims3d`, `/3dadminclaim`       | adminclaims             |
+| `/BasicClaims`               | Returns the shovel to basic claims mode.                                                  | `/bc`                                                    | claims                  |
+| `/AdminClaimsList`           | Lists all administrative claims.                                                          |                                                          | adminclaims             |
+| `/DeleteAllAdminClaims`      | Deletes all administrative claims. (Console only.)                                        |                                                          | adminclaims             |
+| `/TransferClaim`             | Converts an administrative claim to a private claim.                                      | `/giveclaim`                                             | transferclaim           |
+| `/MakeAdmin`                 | Converts the basic claim you're standing in to an administrative claim.                   |                                                          | adminclaims.convert     |
+| `/MakeBasic`                 | Converts the administrative claim you're standing in to a basic claim you own.            |                                                          | adminclaims.convert     |
+| `/IgnoreClaims`              | Toggles ignore-claims mode for admin overrides.                                           | `/ic`                                                    | ignoreclaims            |
+| `/DeleteClaim`               | Deletes the claim you're standing in, even if it's not yours.                             |                                                          | deleteclaims            |
+| `/DeleteAllClaims`           | Deletes all of another player's claims.                                                   |                                                          | deleteclaims            |
+| `/DeleteClaimsInWorld`       | Deletes all claims in a world. (Console only.)                                            | `/deleteallclaimsinworld`, `/clearclaimsinworld`         | deleteclaimsinworld     |
+| `/DeleteUserClaimsInWorld`   | Deletes all non-admin claims in a world. (Console only.)                                  | `/deletealluserclaimsinworld`, `/clearuserclaimsinworld` | deleteclaimsinworld     |
+| `/AdjustBonusClaimBlocks`    | Adds or subtracts bonus claim blocks for a player, or a group using `[bracketed]` syntax. | `/acb`                                                   | adjustclaimblocks       |
+| `/AdjustBonusClaimBlocksAll` | Adds or subtracts bonus claim blocks for all online players.                              | `/acball`                                                | adjustclaimblocks       |
+| `/SetAccruedClaimBlocks`     | Updates a player's accrued claim-block total.                                             | `/scb`                                                   | adjustclaimblocks       |
+| `/RestoreNature`             | Switches the shovel tool to restoration mode.                                             | `/rn`                                                    | restorenature           |
+| `/RestoreNatureAggressive`   | Switches the shovel to aggressive restoration mode.                                       | `/rna`                                                   | restorenatureaggressive |
+| `/RestoreNatureFill`         | Switches the shovel to fill mode.                                                         | `/rnf`                                                   | restorenatureaggressive |
+| `/SoftMute`                  | Toggles whether a player's messages reach only other soft-muted players.                  |                                                          | softmute                |
+| `/Separate`                  | Forces two players to ignore each other in chat.                                          |                                                          | separate                |
+| `/UnSeparate`                | Reverses `/separate`.                                                                     |                                                          | separate                |
+| `/GPReload`                  | Reloads GriefPrevention's configuration settings.                                         |                                                          | reload                  |
+| `/GPDebug`                   | Toggles debug mode.                                                                       |                                                          | debug                   |
+| `/ClaimsList <player>`       | Lists information about another player's claim blocks and claims.                         |                                                          | claimslistother         |
+| `/ClaimBook`                 | Gives a player the "How to Claim Land" manual.                                            |                                                          | claimbook               |
+| `/UnlockDrops <player>`      | Unlocks drops for another player.                                                         |                                                          | unlockothersdrops       |
 
 ## Notes
 
