@@ -12,6 +12,16 @@ Reload after edits with `/gpreload`.
 
 These are the options you most likely need to know about as a GP3D admin. They live in `config.yml` under the `GriefPrevention:` root.
 
+### `VisualizationGlow`
+
+```yaml
+GriefPrevention:
+  VisualizationGlow: false
+```
+
+- `false` (default): classic fake-block border visualization.
+- `true`: claim borders glow (Minecraft 1.19.3+ required; ignored on older clients/servers).
+
 ### `Claims.AllowShapedClaims`
 
 ```yaml
@@ -53,16 +63,6 @@ Controls what happens when a player right-clicks an existing claim corner with t
 - `UseClaimSelectSessions: false`: the shovel can still resize normally, but commands use the claim the player is standing in instead of the selected corner claim.
 - `UseClaimSelectedMessages: false` (default): players see the normal `ResizeStart` message.
 - `UseClaimSelectedMessages: true`: players see the fuller `ClaimSelected`, `ClaimSelectedTopLevel`, or `SubdivisionSelected` guidance.
-
-### `VisualizationGlow`
-
-```yaml
-GriefPrevention:
-  VisualizationGlow: false
-```
-
-- `false` (default): classic fake-block border visualization.
-- `true`: claim borders glow (Minecraft 1.19.3+ required; ignored on older clients/servers).
 
 ### `Claims.MinimumDistance`
 
