@@ -16,6 +16,7 @@
 - [Unified `/claim` Handler](Key-Features#unified-command-handler)
 - [Claim Selection](Key-Features#claim-selection)
 - [Boundary Violation Alerts](Administrator-Guide#boundary-violation-alerts)
+- [Restore Nature](Restore-Nature)
 
 **Reference**
 - [Commands](Commands)
