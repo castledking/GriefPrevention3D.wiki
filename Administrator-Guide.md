@@ -6,11 +6,13 @@ You probably don't need to read this entire document just to get started with Gr
 
 - [Administrative Claims](#administrative-claims)
 - [Converting Claims Between Admin and Basic](#converting-claims-between-admin-and-basic)
+  - [Administrative Subdivisions](#administrative-subdivisions)
 - [Changing Player Claims](#changing-player-claims)
   - [Overriding](#overriding)
   - [Deleting and Resizing](#deleting-and-resizing)
 - [Creating Claims for Players](#creating-claims-for-players)
 - [Adjusting a Player's Claim Limit](#adjusting-a-players-claim-limit)
+  - [Claim Count Limits](#claim-count-limits)
 - [Investigating a Player's Claims](#investigating-a-players-claims)
 - [Investigating a Specific Claim](#investigating-a-specific-claim)
 - [Boundary Violation Alerts](#boundary-violation-alerts)
@@ -70,6 +72,27 @@ Claim-block math notes:
 - `/makeadmin` does not refund blocks to the previous basic owner (they have lost the claim).
 - `/makebasic` does not deduct blocks from you beyond what the claim would normally cost. For this reason `/makebasic` is admin-only.
 
+### Administrative Subdivisions
+
+**GP3D addition. Required permission:** `griefprevention.adminclaims.convert`
+
+You can also carve staff-controlled space out of a player's claim without taking the claim from them:
+
+1. Right-click a corner of the subdivision (2D or 3D) with your golden shovel to **select** it.
+2. Run `/makeadmin`. The subdivision becomes an administrative subdivision.
+3. `/makebasic` on the same selection hands it back.
+
+Selection is deliberate rather than location-based: resolving the target from where you're standing would silently grab a subdivision any time you happened to be inside one, when you probably meant the whole claim.
+
+While a subdivision is administrative, the owner of the claim around it cannot:
+
+- resize it,
+- grant or revoke trust inside it (parent-level `/trust` and `/untrust` stop at its border),
+- toggle its permission inheritance with `/restrictsubclaim`,
+- or abandon the claim that contains it — `/abandonclaim`, `/abandontoplevelclaim`, and `/abandonallclaims` all refuse and tell them to talk to staff.
+
+Players with `griefprevention.adminclaims` are unaffected and can do all of the above.
+
 ---
 
 ## Changing Player Claims
@@ -112,6 +135,32 @@ In GP3D you also have `/makebasic` (with `griefprevention.adminclaims.convert`) 
 - `/adjustbonusclaimblocks <player> <amount>` (alias `/acb`) — add or remove bonus claim blocks. Bonus blocks have no config cap, unlike accrued blocks.
 - `/acb [myservergroups.builders] 5000` — grants 5,000 bonus blocks to everyone with the `myservergroups.builders` permission. This is **not** a one-shot: players who later gain or lose the permission also gain or lose the bonus.
 - `/setaccruedclaimblocks <player> <amount>` (alias `/scb`) — sets a player's accrued block total directly.
+
+### Claim Count Limits
+
+**GP3D addition.** Claim blocks limit how much land a player can claim; the claim count limit caps how many separate claims they can own.
+
+- `Claims.MaximumNumberOfClaimsPerPlayer` in `config.yml` sets the default (`0` = unlimited).
+- **`griefprevention.maxclaims.<amount>`** sets a limit for a specific player or rank. If a player holds several of these nodes, the **highest** amount wins, so ranks that inherit from each other behave as expected.
+- **`griefprevention.overrideclaimcountlimit`** (default `op`) removes the limit entirely.
+
+Example with LuckPerms:
+
+```
+/lp group default permission set griefprevention.maxclaims.3 true
+/lp group vip permission set griefprevention.maxclaims.10 true
+/lp group staff permission set griefprevention.overrideclaimcountlimit true
+```
+
+A VIP who also inherits the default group holds both `maxclaims.3` and `maxclaims.10`, so their limit is 10.
+
+Notes:
+
+- A permission limit applies even when the config value is `0`, and it can set a limit **lower or higher** than the config value.
+- Negated nodes, wildcards like `griefprevention.maxclaims.*`, and zero or negative amounts are ignored. Use `overrideclaimcountlimit` for unlimited claims.
+- Only top-level claims the player owns count; subdivisions don't.
+- The limit is checked whenever a player starts a new claim: `/claim create`, the golden shovel, and shaped claim mode. Players already over their limit keep their existing claims.
+- The experimental Fabric build uses the config value and `overrideclaimcountlimit` only.
 
 ---
 

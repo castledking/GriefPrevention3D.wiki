@@ -37,6 +37,23 @@ Master switch for orthogonal polygon parent claims.
 
 See [Key Features › Shaped Claims](Key-Features#shaped-claims).
 
+### `Claims.AllowShapedSubClaims`
+
+```yaml
+GriefPrevention:
+  Claims:
+    AllowShapedSubClaims: false
+```
+
+Master switch for orthogonal polygon **subdivisions**, drawn with `/shapedsubdivideclaims`.
+
+- `false` (default): `/shapedsubdivideclaims`, `/ssc`, and `/claim mode shapedsubdivide` are hidden/disabled. Subdivisions stay rectangular.
+- `true`: players can draw non-rectangular 2D subdivisions inside claims they can edit, and reshape existing shaped subdivisions by clicking their boundary.
+
+Shaped subdivisions are 2D only; there is no 3D equivalent. This toggle is independent of `AllowShapedClaims`, so you can enable shaped subdivisions without allowing shaped parent claims.
+
+See [Key Features › Shaped Subdivisions](Key-Features#shaped-subdivisions).
+
 ### `Claims.AllowNestedSubClaims`
 
 ```yaml
@@ -131,6 +148,40 @@ When `MinimumDistance` is set, existing claims that are already too close to eac
 | `griefprevention.toggleclaimdistance` | child of `griefprevention.claims` | Allows use of `/claim distance toggle`. |
 
 All of the above are children of `griefprevention.claims`, so existing servers with `griefprevention.claims: true` (the default) continue to work without changes.
+
+### `Claims.AllowPvPTrust` and `Claims.AllowPvETrust`
+
+```yaml
+GriefPrevention:
+  Claims:
+    AllowPvPTrust: false
+    AllowPvETrust: false
+```
+
+Opt-in combat trust levels for claims.
+
+- `AllowPvPTrust: true`: enables `/pvptrust` and `/claim trust <player> pvp`. Player-vs-player knockback inside a claim then requires an explicit PvP grant instead of access trust.
+- `AllowPvETrust: true`: enables `/pvetrust` and `/claim trust <player> pve`. Knocking back or damaging creatures inside a claim then requires an explicit PvE grant instead of container trust.
+- `false` (default): the commands are hidden and the classic access/container trust rules apply.
+
+Grants are kept while a flag is off, so toggling a flag never loses anyone's trust. Changes apply instantly after `/gpreload`.
+
+See [Key Features › PvP and PvE Combat Trust](Key-Features#pvp-and-pve-combat-trust).
+
+### `Claims.MaximumNumberOfClaimsPerPlayer`
+
+```yaml
+GriefPrevention:
+  Claims:
+    MaximumNumberOfClaimsPerPlayer: 0
+```
+
+The default number of claims a player may own.
+
+- `0` (default): unlimited.
+- A positive number: players at that many claims can't start another until they abandon one.
+
+Per-player and per-rank limits come from the `griefprevention.maxclaims.<amount>` permission, which takes priority over this value, and `griefprevention.overrideclaimcountlimit` removes the limit entirely. See [Administrator's Guide › Claim Count Limits](Administrator-Guide#claim-count-limits).
 
 ## Alias File (`alias.yml`)
 

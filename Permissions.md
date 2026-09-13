@@ -26,8 +26,10 @@ All permissions below are **children of `griefprevention.claims`** in `plugin.ym
 | `griefprevention.untrust` | `/untrust` | Revoke trust from a player. |
 | `griefprevention.accesstrust` | `/accesstrust` | Grant access trust (bed, buttons, levers). |
 | `griefprevention.containertrust` | `/containertrust` | Grant container trust (chests, crops, animals). |
-| `griefprevention.permissiontrust` | `/permissiontrust` | Grant permission trust (manage trustlist). |
+| `griefprevention.managetrust` | `/managetrust` | Grant manager trust (lets a player `/trust` and `/untrust` others). |
 | `griefprevention.neighbortrust` | `/neighbortrust`, `/distancetrust` | Grant neighbor trust to bypass minimum distance. |
+| `griefprevention.pvptrust` | `/pvptrust`, `/claim trust <player> pvp` | Grant PvP combat trust. Also requires `Claims.AllowPvPTrust: true`. |
+| `griefprevention.pvetrust` | `/pvetrust`, `/claim trust <player> pve` | Grant PvE combat trust. Also requires `Claims.AllowPvETrust: true`. |
 | `griefprevention.checkclaimdistance` | `/claim distance check` | Check minimum distance to nearby claims. |
 | `griefprevention.toggleclaimdistance` | `/claim distance toggle` | Toggle whether all players bypass minimum distance for a claim. |
 | `griefprevention.claimslist` | `/claimslist` | List claim blocks and claims. |
@@ -38,8 +40,10 @@ All permissions below are **children of `griefprevention.claims`** in `plugin.ym
 | `griefprevention.restrictsubclaim` | `/restrictsubclaim` | Restrict a subclaim from inheriting parent permissions. |
 | `griefprevention.basicclaims` | `/basicclaims` | Switch to basic claims mode. |
 | `griefprevention.claimexplosions` | `/claimexplosions` | Toggle explosions in a claim. |
+| `griefprevention.claimpvp` | `/claimpvp`, `/claim pvp` | Toggle PvP in a claim. Also requires `Claims.PvPToggle`. |
 | `griefprevention.checkclaimexpiry` | `/checkclaimexpiry` | View claim expiration details. |
 | `griefprevention.shapedclaims` | `/shapedclaims` | Switch to shaped (non-rectangular) claims mode. |
+| `griefprevention.shapedsubdivideclaims` | `/shapedsubdivideclaims` | Switch to shaped subdivision mode. |
 | `griefprevention.mergeclaims` | `/mergeclaims`, `/mergeclaim` | Merge two of your claims into one. |
 | `griefprevention.3dsubdivideclaims` | `/3dsubdivideclaims` | Switch to 3D subdivision mode. |
 | `griefprevention.buysellclaimblocks` | `/buyclaimblocks`, `/sellclaimblocks` | Buy/sell claim blocks for currency. |
@@ -81,10 +85,26 @@ Players in that group will still have access to all other claim commands via `gr
 | `griefprevention.visualizenearbyclaims` | `op` | Shift+right-click with the investigation tool to see all nearby claims. |
 | `griefprevention.seeclaimsize` | `op` | See another player's claim size with the investigation tool. |
 | `griefprevention.seeinactivity` | `op` | See how long a claim owner has been offline via the investigation tool. |
-| `griefprevention.overrideclaimcountlimit` | `op` | Bypass the total claim-count limit. |
+| `griefprevention.overrideclaimcountlimit` | `op` | Bypass every claim-count limit, including `griefprevention.maxclaims.<amount>`. |
+| `griefprevention.permissiontrust` | `false` | Use `/permissiontrust <permission> <access\|container\|build\|manage>` to trust everyone holding a permission node. Child of `griefprevention.adminclaims`. |
 | `griefprevention.spam` | `op` | Bypass spam protection. |
 | `griefprevention.lava` | `op` | Place lava where they have build permission (still not near other players). |
 | `griefprevention.notignorable` | `op` | Cannot be ignored via `/ignore`. |
+
+## Claim Count Limit Permissions
+
+**GP3D addition.** Set how many claims a player or rank may own.
+
+| Permission | Default | Description |
+|---|---|---|
+| `griefprevention.maxclaims.<amount>` | — | The player may own up to `<amount>` top-level claims. If a player holds several of these nodes, the highest amount wins. Takes priority over `Claims.MaximumNumberOfClaimsPerPlayer`. |
+
+```
+/lp group default permission set griefprevention.maxclaims.3 true
+/lp group vip permission set griefprevention.maxclaims.10 true
+```
+
+Negated nodes, wildcards, and zero or negative amounts are ignored; grant `griefprevention.overrideclaimcountlimit` for unlimited claims. See [Administrator's Guide › Claim Count Limits](Administrator-Guide#claim-count-limits).
 
 ## Eavesdrop Permissions
 

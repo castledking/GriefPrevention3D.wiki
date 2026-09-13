@@ -18,12 +18,15 @@ All permissions below start with `griefprevention.`. For example, "restorenature
 | `/UnTrust` | Revokes any permissions granted to a player in your claim. | `/ut` | untrust |
 | `/AccessTrust` | Gives a player permission to use your buttons, levers, and beds. | `/at` | accesstrust |
 | `/ContainerTrust` | Gives a player permission to use buttons, levers, beds, crafting gear, containers, and animals. | `/ct` | containertrust |
-| `/PermissionTrust` | Grants a player permission to share their permission level with others. | `/pt`, `/managetrust` | permissiontrust |
+| `/ManageTrust` | Grants a player manager trust, letting them `/trust` and `/untrust` others in your claim. | `/mt` | managetrust |
 | `/NeighborTrust` | Grants a player neighbor trust, allowing them to bypass minimum distance checks for your claims. | `/distancetrust` | neighbortrust |
+| `/PvPTrust` | Grants a player permission to fight players in your claim. Requires `AllowPvPTrust: true`. Also `/claim trust <player> pvp`. | | pvptrust |
+| `/PvETrust` | Grants a player permission to fight animals in your claim. Requires `AllowPvETrust: true`. Also `/claim trust <player> pve`. | | pvetrust |
 | `/TrustList` | Lists the permissions for the claim you're standing in (or selected). Shows inherited permissions and neighbor trust. | | claims |
 | `/SubdivideClaims` | Switches your shovel to subdivision mode. | `/sc`, `/subdivideclaim` | subdivideclaims |
 | `/3DSubdivideClaims` | Switches your shovel to 3D subdivision mode (Y-bounded subclaims). | `/3dsubdivideclaim`, `/3dsc`, `/sc3d` | 3dsubdivideclaims |
-| `/ShapedClaims` | Switches your shovel to shaped-claim mode (orthogonal polygon claims). Requires `AllowShapedClaims: true`. | `/shapedclaim` | shapedclaims |
+| `/ShapedClaims` | Switches your shovel to shaped-claim mode (orthogonal polygon claims and cuts). Requires `AllowShapedClaims: true`. | `/shapedclaim` | shapedclaims |
+| `/ShapedSubdivideClaims` | Switches your shovel to shaped subdivision mode (orthogonal polygon subdivisions). Requires `AllowShapedSubClaims: true`. | `/ssc`, `/shapedsubdivideclaim`, `/shapedsubdivide` | shapedsubdivideclaims |
 | `/RestrictSubclaim` | Restricts a subclaim so it inherits no permissions from the parent. If run in a top-level claim, restricts all its subdivisions at once. | `/rsc` | restrictsubclaim |
 | `/BasicClaims` | Puts your shovel back in basic claims mode. | `/bc` | basicclaims |
 | `/ExtendClaim` | Resizes the claim you're standing in (or selected) by pushing its boundary in the direction you're facing. | `/expandclaim`, `/resizeclaim` | extendclaim |
@@ -53,6 +56,7 @@ All permissions below start with `griefprevention.`. For example, "restorenature
 | `/TransferClaim`             | Converts an administrative claim to a private claim.                                      | `/giveclaim`                                             | transferclaim           |
 | `/MakeAdmin`                 | Converts the basic claim you're standing in to an administrative claim.                   |                                                          | adminclaims.convert     |
 | `/MakeBasic`                 | Converts the administrative claim you're standing in to a basic claim you own.            |                                                          | adminclaims.convert     |
+| `/PermissionTrust`           | Grants trust to everyone holding a permission node: `/permissiontrust <permission> <access\|container\|build\|manage>`. | `/pt`                                                    | permissiontrust         |
 | `/IgnoreClaims`              | Toggles ignore-claims mode for admin overrides.                                           | `/ic`                                                    | ignoreclaims            |
 | `/DeleteClaim`               | Deletes the claim you're standing in, even if it's not yours.                             |                                                          | deleteclaims            |
 | `/DeleteAllClaims`           | Deletes all of another player's claims.                                                   |                                                          | deleteclaims            |
@@ -76,8 +80,10 @@ All permissions below start with `griefprevention.`. For example, "restorenature
 ## Notes
 
 - **`/3dadminclaims`** (and its alias `/aclaim mode admin3d`) is a GP3D addition. It uses the existing `griefprevention.adminclaims` permission. See [Administrator's Guide › 3D Administrative Claims](Administrator-Guide#3d-administrative-claims).
-- **`/makeadmin` and `/makebasic`** are GP3D additions. They require `griefprevention.adminclaims.convert` (default `op`). Use them to move an existing claim between the "basic player-owned" and "administrative" pools without losing trust data. See [Administrator's Guide › Converting Claims](Administrator-Guide#converting-claims-between-admin-and-basic).
+- **`/makeadmin` and `/makebasic`** are GP3D additions. They require `griefprevention.adminclaims.convert` (default `op`). Use them to move an existing claim between the "basic player-owned" and "administrative" pools without losing trust data. Run against a **selected subdivision** (right-click one of its corners with the golden shovel first) they instead flag that subdivision as staff-administered, or hand it back. See [Administrator's Guide › Converting Claims](Administrator-Guide#converting-claims-between-admin-and-basic).
 - **`/witherexplosions`** is a GP3D addition. It is gated by `griefprevention.witherexplosions` (default `true`).
-- **`/3dsubdivideclaims`, `/shapedclaims`**, and the shaped-mode variants are GP3D additions. Shaped-mode commands hide themselves when `AllowShapedClaims: false`.
+- **`/3dsubdivideclaims`, `/shapedclaims`, `/shapedsubdivideclaims`**, and the shaped-mode variants are GP3D additions. Shaped-mode commands hide themselves when `AllowShapedClaims: false`; `/shapedsubdivideclaims` hides itself when `AllowShapedSubClaims: false`.
+- **`/pvptrust` and `/pvetrust`** are GP3D additions. They hide themselves unless `AllowPvPTrust` / `AllowPvETrust` is `true`. See [Key Features › PvP and PvE Combat Trust](Key-Features#pvp-and-pve-combat-trust).
+- **`/managetrust` vs `/permissiontrust`**: `/managetrust <player>` grants manager trust. `/permissiontrust` grants trust to everyone holding a permission node and is staff-only (`griefprevention.permissiontrust`, default `false`).
 - **`/extendclaim`** has aliases `/expandclaim` and `/resizeclaim`. When a shaped claim has a shift-click segment marker, `/expandclaim` operates on that segmented subsection instead of the whole side.
 - **Selected-claim commands**: if you just resized a claim, most of the "claim-local" commands above (`/trust`, `/trustlist`, `/abandonclaim`, `/claimexplosions`, `/witherexplosions`) run against the **selected claim** even after you walk out of it. See [Key Features › Claim Selection](Key-Features#claim-selection).

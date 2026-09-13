@@ -6,6 +6,7 @@ This page is the reference for every feature that makes GriefPrevention3D differ
 
 - [3D Subdivisions](#3d-subdivisions)
 - [Shaped Claims](#shaped-claims)
+- [Shaped Subdivisions](#shaped-subdivisions)
 - [Merge Claims](#merge-claims)
 - [Per-Player Locale](#per-player-locale)
 - [Nested Subclaims](#nested-subclaims)
@@ -15,6 +16,8 @@ This page is the reference for every feature that makes GriefPrevention3D differ
 - [Per-Claim PvP Toggle](#per-claim-pvp-toggle)
 - [Minimum Distance Between Claims](#minimum-distance-between-claims)
 - [Neighbor Trust](#neighbor-trust)
+- [PvP and PvE Combat Trust](#pvp-and-pve-combat-trust)
+- [3D Admin Claims](#3d-admin-claims)
 - [Claim Selection](#claim-selection)
 - [Subtle Changes](#subtle-changes)
 
@@ -62,6 +65,16 @@ Use this command to switch to shaped claim mode. In shaped mode:
 
 The plugin enforces the orthogonal rule in the interaction model — diagonal placements are rejected immediately with a chat message, and preview markers show the only valid next directions.
 
+### Cutting Land Out of a Claim
+
+Shaped mode can also carve an inward **cut** out of a claim you own. Cutting unclaims the shaped area.
+
+1. Right-click a point on the claim's **boundary** to seed the cut.
+2. Right-click **inside** the claim to shape the cut path. Each point snaps orthogonally to the previous one.
+3. Right-click back on the **boundary** to close the path. The carved region is removed from the claim.
+
+Cuts work at any Y level — clicks are compared against the claim's X/Z footprint only, so you don't need to stand at the claim's original height. If the resulting shape would not be a valid claim, the cut is rejected with a message.
+
 **When shaped claims are disabled** (`AllowShapedClaims: false`):
 
 - `/shapedclaims` and `/shapedclaim` are hidden / hard-disabled.
@@ -69,6 +82,41 @@ The plugin enforces the orthogonal rule in the interaction model — diagonal pl
 - Shaped-only helper behavior stays dormant and falls back to basic mode.
 
 See also: [Administrator's Guide](Administrator-Guide) for how shaped claims interact with admin tools.
+
+---
+
+## Shaped Subdivisions
+
+The same orthogonal-polygon drawing model, applied to subdivisions inside an existing claim.
+
+```yaml
+# config.yml
+GriefPrevention:
+  Claims:
+    AllowShapedSubClaims: false
+```
+
+Set to `true` to enable. Reload with `/gpreload`.
+
+```
+/shapedsubdivideclaims   (aliases: /ssc, /shapedsubdivideclaim, /shapedsubdivide)
+```
+
+In shaped subdivision mode:
+
+- **Right-click inside a claim you can edit** to place the first corner. Every further corner must be axis-aligned with the previous one, and every corner has to stay inside the surrounding claim. Click the first corner again to close the subdivision.
+- **Right-click an existing shaped subdivision's boundary** to start reshaping it: extend a path outward and reconnect to the boundary, exactly like reshaping a shaped parent claim.
+- **Right-click a shaped subdivision's corner in basic mode** to drag that corner, the same way shaped parent claims resize.
+
+Shaped subdivisions are **2D only** — there is no `/shaped3dsubdivideclaims`. They cost no claim blocks, since the surrounding claim already paid for the area.
+
+The visualization follows subdivision colours rather than claim colours: **iron block** corners with **white wool** one block off them, and the usual **diamond block** marker for the corner you are currently placing.
+
+Staff can also turn a subdivision into an **administrative subdivision** that the claim owner can't resize, re-trust, or abandon. See [Administrator's Guide › Administrative Subdivisions](Administrator-Guide#administrative-subdivisions).
+
+**When shaped subdivisions are disabled** (`AllowShapedSubClaims: false`), `/shapedsubdivideclaims` and its aliases are hidden / hard-disabled and `/claim mode shapedsubdivide` is not offered.
+
+Permission: `griefprevention.shapedsubdivideclaims` (default: `true`).
 
 ---
 
@@ -331,6 +379,51 @@ When `MinimumDistance` is set, existing claims that are already too close to eac
 All of the above are children of `griefprevention.claims`, so existing servers with `griefprevention.claims: true` (the default) continue to work without changes.
 
 See also: [Permissions](Permissions#granular-claim-command-permissions) for the full list of granular claim command permissions.
+
+---
+
+## PvP and PvE Combat Trust
+
+Two opt-in trust levels that make combat consent a per-claim decision. Wind charges and mace knockback turned "who may push or hurt what inside my claim" into a real question, and the classic trust levels answered it badly: container trust doubled as horse-shoving rights, and access trust was the only thing allowing player knockback.
+
+```yaml
+# config.yml
+GriefPrevention:
+  Claims:
+    AllowPvPTrust: false
+    AllowPvETrust: false
+```
+
+Both default to `false`, so servers that don't enable them see no behavior change.
+
+### Granting combat trust
+
+```
+/pvptrust <player>              (or /claim trust <player> pvp)
+/pvetrust <player>              (or /claim trust <player> pve)
+/untrust <player>               revokes both
+```
+
+### What they control
+
+- **PvP trust** (`AllowPvPTrust: true`): knocking back players inside the claim requires an explicit PvP grant instead of access trust.
+- **PvE trust** (`AllowPvETrust: true`): knocking back or damaging creatures inside the claim requires an explicit PvE grant instead of container trust.
+- PvP safe zones and fresh-spawn immunity are still evaluated first.
+- Armor stands and item frames stay behind build trust, hostile mobs stay unprotected, and knocking yourself back is always allowed.
+
+### How they interact with other trust
+
+- Combat trust stands on its own: no other trust level implies it, and it implies nothing else. Granting container trust after PvP trust can't overwrite it, and turning a flag on never silently hands combat rights to already-trusted players.
+- Like other trust levels, combat trust inherits into first-level subdivisions.
+- Grants are kept while a flag is disabled, so toggling a flag never loses anyone's trust.
+- `/trustlist` shows PvP-trusted players in red and PvE-trusted players in aqua while the matching flag is enabled.
+
+### Permissions
+
+| Permission | Default | Description |
+|---|---|---|
+| `griefprevention.pvptrust` | child of `griefprevention.claims` | Allows `/pvptrust` and `/claim trust <player> pvp`. |
+| `griefprevention.pvetrust` | child of `griefprevention.claims` | Allows `/pvetrust` and `/claim trust <player> pve`. |
 
 ---
 

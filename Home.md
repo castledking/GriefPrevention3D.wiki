@@ -16,7 +16,10 @@ This wiki is the reference for server owners moving from upstream GriefPreventio
 
 - **3D Subdivisions** with real Y-level boundaries (`/3dsubdivideclaims`).
 - **3D Admin Claims** — free, height-limited admin claims with exact Y bounds (`/3dadminclaims`).
-- **Shaped Claims** — orthogonal polygon parent claims (`/shapedclaims`, gated by `AllowShapedClaims`).
+- **Shaped Claims** — orthogonal polygon parent claims with inward cuts (`/shapedclaims`, gated by `AllowShapedClaims`).
+- **Shaped Subdivisions** — orthogonal polygon subdivisions (`/shapedsubdivideclaims`, gated by `AllowShapedSubClaims`).
+- **Per-Rank Claim Limits** — `griefprevention.maxclaims.<amount>` sets how many claims each rank may own.
+- **PvP and PvE Combat Trust** — opt-in `/pvptrust` and `/pvetrust` for combat consent inside claims.
 - **Nested Subclaims** — subdivisions inside other subdivisions (gated by `AllowNestedSubClaims`).
 - **Glowing Visualizations** for easier-to-see claim borders (gated by `VisualizationGlow`, requires Minecraft 1.19.3+).
 - **Unified Command Handler** — `/claim create`, `/claim trust`, `/claim abandon`, and more, all under one root command (configurable in `alias.yml`).
