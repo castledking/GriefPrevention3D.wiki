@@ -168,6 +168,70 @@ Grants are kept while a flag is off, so toggling a flag never loses anyone's tru
 
 See [Key Features › PvP and PvE Combat Trust](Key-Features#pvp-and-pve-combat-trust).
 
+### `Claims.Allow3DSubdivisions` and `Claims.Allow3DAdminClaims`
+
+```yaml
+GriefPrevention:
+  Claims:
+    Allow3DSubdivisions: true
+    Allow3DAdminClaims: true
+```
+
+- `Allow3DSubdivisions: true` (default): players may use `/3dsubdivideclaims` to create height-bounded subdivisions.
+- `Allow3DAdminClaims: true` (default): staff with `griefprevention.adminclaims` may use `/3dadminclaims`.
+
+Set either to `false` to keep claims of that kind flat. Both are written to `config.yml` on startup as of v18.3.14;
+older installs never generated them and silently used the defaults above.
+
+### `Claims.PreventCushionMount`
+
+```yaml
+GriefPrevention:
+  Claims:
+    PreventCushionMount: false
+```
+
+Cushions were added in Minecraft 26.3. Placing and breaking one inside a claim always requires build trust.
+
+- `false` (default): anyone may sit on a cushion, so a claim's furniture stays usable by visitors.
+- `true`: sitting on a cushion inside a claim requires access trust.
+
+### `Claims.ProtectStrawBeds`
+
+```yaml
+GriefPrevention:
+  Claims:
+    ProtectStrawBeds: true
+```
+
+Straw beds set a spawn point like a bed but break when slept in, and are deliberately absent from the vanilla `beds`
+tag, so the usual bed rule does not cover them.
+
+- `true` (default): using a straw bed in a claim requires access trust, the same level beds use.
+- `false`: anyone may use them, and they are destroyed on use as in vanilla.
+
+### `ActionBarMessages`
+
+```yaml
+GriefPrevention:
+  ActionBarMessages:
+  - UnprotectedChestWarning
+  - ExternalLiquidBoundaryViolation
+  - InternalLiquidBoundaryViolation
+  - ExternalPistonBoundaryViolation
+  - InternalPistonBoundaryViolation
+  - NoPistonsOutsideClaims
+  - TooDeepToClaim
+  - NoEnoughBlocksForChestClaim
+```
+
+Message IDs listed here are shown in the action bar instead of chat. Each name must match a key from `messages.yml`;
+an unrecognised name simply goes to chat.
+
+The list above is the default, used only when the option is absent or empty. An existing `config.yml` keeps whatever
+list it already has, so servers upgrading to v18.4.2 need to add the last three entries by hand — or delete the list
+and let it regenerate — to move those warnings out of chat.
+
 ### `Claims.MaximumNumberOfClaimsPerPlayer`
 
 ```yaml

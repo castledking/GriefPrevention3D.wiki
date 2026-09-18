@@ -12,6 +12,7 @@
 - [Shaped Claims](Key-Features#shaped-claims)
 - [Shaped Subdivisions](Key-Features#shaped-subdivisions)
 - [Merge Claims](Key-Features#merge-claims)
+- [Scroll Resize](Key-Features#scroll-resize)
 - [PvP and PvE Combat Trust](Key-Features#pvp-and-pve-combat-trust)
 - [Nested Subclaims](Key-Features#nested-subclaims)
 - [Visualization Glow](Key-Features#visualization-glow)

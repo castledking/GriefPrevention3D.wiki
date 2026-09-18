@@ -8,6 +8,7 @@ This page is the reference for every feature that makes GriefPrevention3D differ
 - [Shaped Claims](#shaped-claims)
 - [Shaped Subdivisions](#shaped-subdivisions)
 - [Merge Claims](#merge-claims)
+- [Scroll Resize](#scroll-resize)
 - [Per-Player Locale](#per-player-locale)
 - [Nested Subclaims](#nested-subclaims)
 - [Visualization Glow](#visualization-glow)
@@ -173,14 +174,54 @@ GriefPrevention:
 ```
 
 When enabled:
-- Players with a **Spanish** client locale (`es_*`) receive Spanish messages.
-- Players with a **Portuguese** client locale (`pt_*`) receive Brazilian Portuguese messages.
-- Players with any other locale (including English) receive messages in the server's configured language (`GriefPrevention.Locale`, default `en`).
+- A player whose client locale matches a bundled translation receives messages in that language. GP3D ships Czech, German, English, Spanish, French, Japanese, Malay, Polish, Brazilian Portuguese, Russian, Turkish, Ukrainian, Chinese (Simplified) and Pirate Speak — see [Supported Locales](Locale#supported-locales) for the codes.
+- Region variants fall back to the base language, so `pt_PT` receives the Brazilian Portuguese file.
+- Players whose language has no translation receive the server's configured language (`GriefPrevention.Locale`, default `en`).
 - Console output always uses the server's configured language.
 
 No additional locale files need to be copied — the plugin bundles all supported translations. Disable with `PerPlayerLocale: false` to revert to the old behavior where every player sees the same language.
 
 See [Locale](Locale) for details on configuring locale files and the full language setup.
+
+---
+
+## Scroll Resize
+
+Resize a claim or subdivision with the mouse wheel, with a live preview of the new boundary.
+
+```
+/scrollresize
+```
+
+Aliases: `/sr`, `/src`, or `/claim scrollresize`. Requires the claim tool in hand and the permission
+`griefprevention.scrollresize` (default `true`, child of `griefprevention.claims`).
+
+### Which claim
+
+The claim or subdivision you are looking at or standing in — including 3D subdivisions too small to stand inside, such
+as a 1x1x1 — or the claim you selected by right-clicking one of its corners.
+
+### Which side
+
+The side your line of sight hits. From outside a claim that is the side facing you; from inside, the side you are
+looking at. Right-clicking a corner first limits the resize to the sides meeting at that corner. On shaped claims the
+side is the segment you are standing in front of and facing, the same one `/expandclaim` moves.
+
+### Scrolling
+
+Scrolling follows your camera: scroll up to push the side away from you, scroll down to pull it toward you, one block
+per notch.
+
+### Applying and cancelling
+
+- **Right-click** applies the resize, through the same checks as the golden shovel.
+- **Left-click, drop (Q), swap hands (F), a number key, switching off the claim tool, changing worlds, or a minute
+  without scrolling** cancels it and restores the claim's real boundary.
+
+The preview turns red when the new shape would overlap another claim, leave its parent, cut into its own subdivisions,
+or cost more claim blocks than you have; the session stays open so you can scroll back. The action bar shows the size
+and your remaining claim blocks — servers without an action bar API, such as 1.8.8, get this in chat instead.
+Subdivisions never cost claim blocks.
 
 ---
 
@@ -474,5 +515,7 @@ Small behavior improvements worth knowing:
 - **`/expandclaim` on shaped segments** operates on the segmented subsection rather than the whole side, when a shift-click segment marker exists.
 - **Selected-claim commands**: resize-oriented command variants respect the current selection context instead of only the player's block position.
 - **Temporary basic-mode segment previews**: shift-clicking a claim boundary in basic claims mode creates a temporary segment preview for convenience. These previews do not persist across visualization refreshes and disappear if the player does nothing with them. Only deliberate `/shapedclaim` shift-click segmentation persists to the claim.
-- **Per-Player Locale**: Enabled by default (`PerPlayerLocale: true`). Players with a Spanish or Portuguese client locale receive messages in their language automatically, while others use the server's configured locale. See [Per-Player Locale](#per-player-locale).
+- **Per-Player Locale**: Enabled by default (`PerPlayerLocale: true`). Players receive messages in their client language when GP3D bundles that translation, while others use the server's configured locale. See [Per-Player Locale](#per-player-locale).
+- **Rate limited denials.** A denial that a player can trigger without doing anything new — an arrow bouncing off a claimed decorated pot, repeated swings at a claimed animal, a piston placed outside a claim — is sent at most once per 10 seconds. The cooldown is tracked per message, so being told you cannot build here never hides the next, different denial. Golden shovel feedback is not rate limited: every click still gets its own specific reply.
+- **Repeatable warnings in the action bar.** `NoPistonsOutsideClaims`, `TooDeepToClaim` and `NoEnoughBlocksForChestClaim` join the default [`ActionBarMessages`](Configuration#actionbarmessages) list, keeping chat clear when placing a row of blocks.
 - **Older-version compatibility fixes** shipped for `COPPER_GOLEM_STATUES`, `CHAINS`, and chain-material lookups.

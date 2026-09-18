@@ -32,7 +32,7 @@ Restart the server or run `/greload`.
 
 ### Per-Player Language (Automatic)
 
-Players with a Spanish or Portuguese Minecraft client locale will receive messages in their language automatically — no configuration needed. This is enabled by default with:
+Players whose Minecraft client is set to any language GriefPrevention3D ships a translation for will receive messages in that language automatically — no configuration needed. Everyone else falls back to the server's configured locale. This is enabled by default with:
 
 ```yaml
 GriefPrevention:
@@ -90,6 +90,7 @@ On every startup, the plugin compares your deployed locale file against the bund
 | `pl_PL` | Polish |
 | `tr_TR` | Turkish |
 | `uk_UA` | Ukrainian |
+| `cs_CZ` | Czech |
 | `en_PT` | Pirate Speak |
 
 ## Adding a New Locale
