@@ -22,7 +22,7 @@ Older Minecraft versions are not officially supported. Some older-Minecraft comp
 - **Decide on claim modes per world.** `config.yml` has `GriefPrevention.Claims.WorldModes` — common values are `Survival`, `Creative`, `SurvivalRequiringClaims`, and `Disabled`.
 - **Decide on the shaped-claims toggle.** Shaped polygon claims are **off by default**. Set `GriefPrevention.Claims.AllowShapedClaims: true` in `config.yml` if you want them. See [Key Features › Shaped Claims](Key-Features#shaped-claims).
 - **Decide on nested subclaims.** `GriefPrevention.Claims.AllowNestedSubClaims: true` to allow subdivisions inside other subdivisions.
-- **Decide on visualization style.** `GriefPrevention.VisualizationGlow: true` turns on glowing claim borders (requires 1.19.3+).
+- **Decide on visualization style.** `GriefPrevention.VisualizationGlow: true` turns on glowing claim borders (requires 1.19.4+).
 - **Review the alias file.** `plugins/GriefPreventionData/alias.yml` controls the unified `/claim` and `/aclaim` root commands plus standalone aliases. See [Key Features › Unified Command Handler](Key-Features#unified-command-handler).
 
 ## Claiming Your First Land

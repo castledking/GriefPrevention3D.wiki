@@ -252,7 +252,7 @@ GriefPrevention:
 
 Set to `true` to make claim borders glow when visualized (via the golden shovel, investigation tool, or `/trust` feedback).
 
-**Requires Minecraft 1.19.3+.** On older versions the option is simply ignored and fake-block borders are used.
+**Requires Minecraft 1.19.4+**, on the server and on the viewer's client. Older servers ignore the option, and a player connecting through ViaVersion from an older client is shown fake-block borders instead.
 
 ---
 

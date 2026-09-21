@@ -20,7 +20,7 @@ GriefPrevention:
 ```
 
 - `false` (default): classic fake-block border visualization.
-- `true`: claim borders glow (Minecraft 1.19.3+ required; ignored on older clients/servers).
+- `true`: claim borders glow (Minecraft 1.19.4+ required; older clients and servers get fake block borders instead).
 
 ### `Claims.AllowShapedClaims`
 

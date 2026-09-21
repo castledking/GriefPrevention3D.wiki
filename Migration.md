@@ -17,7 +17,7 @@ This page summarizes what is **new, different, or worth double-checking** when m
 | 3D Admin Claims | `/3dadminclaims` — free, height-bounded admin claims with exact Y bounds. Also `/aclaim mode admin3d`. | Permission-gated (`griefprevention.adminclaims`) |
 | Shaped Claims | `/shapedclaims`, `/shapedclaim` — orthogonal polygon parent claims | **Off** (`AllowShapedClaims: false`) |
 | Nested Subclaims | Subdivisions inside subdivisions | **Off** (`AllowNestedSubClaims: false`) |
-| Visualization Glow | Glowing claim borders (1.19.3+) | **Off** (`VisualizationGlow: false`) |
+| Visualization Glow | Glowing claim borders (1.19.4+) | **Off** (`VisualizationGlow: false`) |
 | Unified `/claim` | `/claim create`, `/claim trust`, `/claim abandon`, etc. | **On** in `alias.yml` |
 | `/makeadmin` / `/makebasic` | Convert claims to/from admin | Permission-gated (`griefprevention.adminclaims.convert`) |
 | `/witherexplosions` | Per-claim wither explosion toggle | Permission-gated (`griefprevention.witherexplosions`, default `true`) |
