@@ -45,6 +45,7 @@ All permissions below are **children of `griefprevention.claims`** in `plugin.ym
 | `griefprevention.shapedclaims` | `/shapedclaims` | Switch to shaped (non-rectangular) claims mode. |
 | `griefprevention.shapedsubdivideclaims` | `/shapedsubdivideclaims` | Switch to shaped subdivision mode. |
 | `griefprevention.mergeclaims` | `/mergeclaims`, `/mergeclaim` | Merge two of your claims into one. |
+| `griefprevention.transferclaims` | `/transferclaim` | Give away your claim to another player. |
 | `griefprevention.3dsubdivideclaims` | `/3dsubdivideclaims` | Switch to 3D subdivision mode. |
 | `griefprevention.buysellclaimblocks` | `/buyclaimblocks`, `/sellclaimblocks` | Buy/sell claim blocks for currency. |
 | `griefprevention.witherexplosions` | `/witherexplosions` | Toggle wither explosions in a claim. |
@@ -73,7 +74,7 @@ Players in that group will still have access to all other claim commands via `gr
 | `griefprevention.ignoreclaims` | `op` | Allows `/ignoreclaims` admin override mode. |
 | `griefprevention.deleteclaims` | `op` | Delete and resize other players' claims. |
 | `griefprevention.deleteclaimsinworld` | `op` | Allows `/deleteclaimsinworld` and `/deleteuserclaimsinworld`. |
-| `griefprevention.transferclaim` | `op` | Allows `/transferclaim`. |
+| `griefprevention.transferclaim.others` | `op` | Allows `/transferclaim` in other players' claims. |
 | `griefprevention.adjustclaimblocks` | `op` | Adjust bonus claim blocks, set accrued blocks. |
 | `griefprevention.restorenature` | `op` | Allows `/restorenature`. |
 | `griefprevention.restorenatureaggressive` | `op` | Allows `/restorenatureaggressive` and `/restorenaturefill`. |
