@@ -26,9 +26,9 @@ Then either:
     config.yml
   ```
 
-- **Or** just set `Locale:` in config.yml and delete or move any old `messages_*.yml` files — the plugin will extract the matching locale file automatically on the next restart or `/greload`.
+- **Or** just set `Locale:` in config.yml and delete or move any old `messages_*.yml` files — the plugin will extract the matching locale file automatically on the next restart or `/gpreload`.
 
-Restart the server or run `/greload`.
+Restart the server or run `/gpreload`.
 
 ### Per-Player Language (Automatic)
 
@@ -98,8 +98,7 @@ On every startup, the plugin compares your deployed locale file against the bund
 1. Create `messages_{locale}.yml` in the JAR's resource path (under `src/main/resources/`)
 2. Add the locale code to `SUPPORTED_LOCALE_CODES` in `MessageLocalization.java`
 3. Add the filename to `BUNDLED_LOCALE_FILES` in `MessageLocalization.java`
-4. Add locale entries to `startups.txt` (e.g., `fr1[...`, `fr2[...`, `fr3[...`)
-5. The plugin will extract it to `Lang/` on next restart
+4. The plugin will extract it to `Lang/` on next restart
 
 ## Editing Messages
 
@@ -112,9 +111,3 @@ Messages:
 ```
 
 You can customize any message by editing the corresponding key in your locale file. The plugin uses `$` or `&` as color code prefixes, and supports `&#RRGGBB` hex colors.
-
-## Startup Header
-
-The startup header respects your locale setting. If you have locale entries in `startups.txt` matching your config (e.g., `es1[...`, `es2[...`, `es3[...`), the plugin displays a localized header on startup.
-
-For locales with a region suffix (e.g., `pt_BR`), the header falls back to the base language (e.g., `pt`) if no exact match is found.
