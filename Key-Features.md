@@ -174,7 +174,7 @@ GriefPrevention:
 ```
 
 When enabled:
-- A player whose client locale matches a bundled translation receives messages in that language. GP3D ships Czech, German, English, Spanish, French, Japanese, Malay, Polish, Brazilian Portuguese, Russian, Turkish, Ukrainian, Chinese (Simplified) and Pirate Speak — see [Supported Locales](Locale#supported-locales) for the codes.
+- A player whose client locale matches a bundled translation receives messages in that language. GP3D ships Czech, German, English, Spanish, French, Japanese, Indonesian, Malay, Polish, Brazilian Portuguese, Russian, Turkish, Ukrainian, Chinese (Simplified) and Pirate Speak — see [Supported Locales](Locale#supported-locales) for the codes.
 - Region variants fall back to the base language, so `pt_PT` receives the Brazilian Portuguese file.
 - Players whose language has no translation receive the server's configured language (`GriefPrevention.Locale`, default `en`).
 - Console output always uses the server's configured language.
