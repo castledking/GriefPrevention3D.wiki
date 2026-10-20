@@ -86,7 +86,7 @@ On every startup, the plugin compares your deployed locale file against the bund
 | `ru_RU` | Russian |
 | `zh_CN` | Chinese |
 | `ja_JP` | Japanese |
-| `id_ID` | Indonesian (Bahasa Indonesia) |
+| `id_ID` | Indonesian |
 | `ms_MY` | Malay |
 | `pl_PL` | Polish |
 | `tr_TR` | Turkish |
