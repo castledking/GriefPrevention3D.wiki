@@ -183,6 +183,27 @@ GriefPrevention:
 Set either to `false` to keep claims of that kind flat. Both are written to `config.yml` on startup as of v18.3.14;
 older installs never generated them and silently used the defaults above.
 
+### `Claims.PreventBlockPlaceClimbing`
+
+Optional protection against using rejected block placements as temporary steps to climb walls in
+another player's claim. Available on Bukkit/Paper and Fabric.
+
+```yaml
+GriefPrevention:
+  Claims:
+    PreventBlockPlaceClimbing: false
+```
+
+Set this to `true` and run `/gpreload` to enable it. When GP3D denies a colliding block placement near
+a player's feet, it returns the player to a recent position supported by real server collision. It
+also catches the upward movement packet when that arrives after the placement has been rejected.
+The destination is checked again before correction; missing floors, obstructed spaces and unloaded
+chunks are not used as checkpoints.
+
+The option defaults to `false`. Ordinary jumping, authorized building, flying, gliding, swimming,
+vehicle movement and active claim bypass are unaffected. Only GP3D's own denied build permissions
+trigger this protection. Teleports, respawns and world changes clear the previous checkpoint.
+
 ### `Claims.PreventCushionMount`
 
 ```yaml
