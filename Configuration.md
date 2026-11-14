@@ -194,15 +194,18 @@ GriefPrevention:
     PreventBlockPlaceClimbing: false
 ```
 
-Set this to `true` and run `/gpreload` to enable it. When GP3D denies a colliding block placement near
-a player's feet, it returns the player to a recent position supported by real server collision. It
-also catches the upward movement packet when that arrives after the placement has been rejected.
-The destination is checked again before correction; missing floors, obstructed spaces and unloaded
-chunks are not used as checkpoints.
+Set this to `true` and run `/gpreload` to enable it. When GP3D denies a colliding or climbable block
+placement near a player's feet, it returns the player to a recent position supported by real blocks
+or a real climbable. Ladders, vines and other climbables are checked using the block space where
+climbing activates, including positions outside their thin collision shapes. This also catches
+upward movement arriving after the placement has been rejected. The destination is checked again
+before correction; unsupported positions, obstructed spaces and unloaded chunks are not used.
 
-The option defaults to `false`. Ordinary jumping, authorized building, flying, gliding, swimming,
-vehicle movement and active claim bypass are unaffected. Only GP3D's own denied build permissions
-trigger this protection. Teleports, respawns and world changes clear the previous checkpoint.
+The option defaults to `false`. Ordinary jumping, authorized building, climbing on real ladders,
+flying, swimming, vehicle movement and active claim bypass are unaffected. Ordinary gliding is also
+unaffected; starting to glide immediately after a rejected climbable does not erase its brief pending
+correction. Only GP3D's own denied build permissions trigger this protection. Teleports, respawns
+and world changes clear the previous checkpoint.
 
 ### `Claims.PreventCushionMount`
 

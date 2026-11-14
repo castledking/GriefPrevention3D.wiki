@@ -1,0 +1,139 @@
+[CENTER][IMG]https://repository-images.githubusercontent.com/1022939485/ef85f3d2-d323-448d-93c7-76755134e54d[/IMG][/CENTER]
+
+[CENTER][SIZE=6][B]The self-service anti-griefing plugin for Minecraft servers — now with full 3D subdivisions[/B][/SIZE][/CENTER]
+
+[CENTER][URL='https://discord.com/invite/pCKdCX6nYr'][IMG]https://img.shields.io/badge/Discord-Community-5865F2?style=for-the-badge&logo=discord&logoColor=white[/IMG][/URL][URL='https://github.com/castledking/GriefPrevention3D'][IMG]https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github[/IMG][/URL][URL='https://github.com/castledking/GriefPrevention3D/issues'][IMG]https://img.shields.io/badge/GitHub-Issues-181717?style=for-the-badge&logo=github[/IMG][/URL][URL='https://github.com/castledking/GriefPrevention3D/wiki'][IMG]https://img.shields.io/badge/GitHub-Wiki-181717?style=for-the-badge&logo=github[/IMG][/URL][/CENTER]
+
+Stop [I]responding[/I] to grief and prevent it instead. GriefPrevention stops grief before it starts automatically without any effort from administrators, and with very little (self service) effort from players.
+
+[B]GriefPrevention3D[/B] is a fork of the popular [B]GriefPrevention[/B] plugin that adds full 3D subdivision support to land claims. Players can now create subdivisions with precise height boundaries for more complex builds.
+
+[B][URL='https://www.youtube.com/watch?v=hKrA6NXn7Sc']Watch this video[/URL] to learn more how GriefPrevention works in-game.[/B]
+[URL='https://www.youtube.com/watch?v=hKrA6NXn7Sc'][IMG]https://img.youtube.com/vi/hKrA6NXn7Sc/0.jpg[/IMG][/URL]
+
+---
+
+[SIZE=5][B]Key Features[/B][/SIZE]
+
+- [B]3D Subdivisions[/B]
+  Create subdivisions with exact Y-level boundaries.
+  [CODE]/3dsubdivideclaims[/CODE]
+  Use this command to switch to 3D subdivision mode.
+
+- [B]3D Admin Claims[/B]
+  Create free, height-bounded administrative claims with exact Y coordinates.
+  [CODE]/3dadminclaims[/CODE]
+  Use this command or [ICODE]/aclaim mode admin3d[/ICODE] to switch to 3D admin claim mode.
+  Requires the [ICODE]griefprevention.adminclaims[/ICODE] permission.
+
+- [B]Shaped Claims / SubClaims[/B]
+  [CODE]AllowShapedClaims: false
+AllowShapedSubClaims: false[/CODE]
+  Set to [B]true[/B] to enable non-rectangular claims & subdivisions.
+  [ICODE]/shapedclaims[/ICODE]
+  [ICODE]/shapedsubdivideclaims[/ICODE]
+  Use this command to switch to the shaped claims mode.
+
+- [B]Merge Claims[/B]
+  Merge two of your claims into a single larger claim.
+  [CODE]/mergeclaims[/CODE]
+  Stand in the first claim and run [ICODE]/mergeclaims[/ICODE], then go to the second claim and run [ICODE]/mergeclaims[/ICODE] again or right-click with your golden shovel. Both claims and the area between them become one claim.
+  Can also be done with [ICODE]/shapedclaims[/ICODE] — shape a path that overlaps another claim you own and they merge automatically.
+
+- [B]Nested Subclaims[/B]
+  [CODE]AllowNestedSubClaims: false[/CODE]
+  Set to [B]true[/B] to allow subdivisions inside other subdivisions.
+
+- [B]Visualization Glow[/B]
+  [CODE]VisualizationGlow: false[/CODE]
+  Set to [B]true[/B] to enable glowing claim boundary visualization. (Requires 1.19.3+)
+
+- [B]Unified Command Handler[/B]
+  In [B]GriefPreventionData/alias.yml[/B]:
+  [CODE]enabled: true[/CODE]
+  Provides unified commands like:
+  [ICODE]/claim create[/ICODE]
+  [ICODE]/claim trust[/ICODE]
+  [ICODE]/claim abandon[/ICODE]
+  [URL='https://github.com/castledking/GriefPrevention3D/blob/master/src/main/resources/alias.yml']View Docs[/URL]
+
+- [B]Neighbor Trust & Minimum Distance[/B]
+  [CODE]GriefPrevention:
+    Claims:
+      MinimumDistance: 0[/CODE]
+  Enforce a minimum distance between top-level claims to prevent claim spam and overcrowding. When set, players cannot create claims within the configured distance of another player's claim.
+  - [ICODE]/claim trust <player> neighbor[/ICODE] — Grant a player neighbor trust so they can bypass minimum distance checks for your claims.
+  - [ICODE]/neighbortrust <player>[/ICODE] (alias: [ICODE]/distancetrust <player>[/ICODE]) — Standalone command for the same purpose.
+  - [ICODE]/claim distance check[/ICODE] — Show the configured minimum distance and list nearby claims.
+  - [ICODE]/claim distance toggle[/ICODE] — While standing in your own claim, toggle whether ALL players can bypass minimum distance for that claim.
+  - Existing nearby claims auto-grant neighbor trust to each other, cleaned up automatically when claims are abandoned.
+
+- [B]Scroll Resize[/B]
+  [ICODE]/scrollresize[/ICODE]
+  Resize a claim or subdivision with your mouse wheel while holding the claim tool, with a live preview of the new boundary. Scrolling up pushes the side you are facing away from you, scrolling down pulls it toward you. Right-click applies the resize; left-click, drop, or swapping hands cancels it. Works on 3D subdivisions and shaped claims, down to a single block.
+
+- [B]Wither Explosion Toggle[/B]
+  [ICODE]/witherexplosions[/ICODE]
+  Use this command to toggle wither explosions inside your claim.
+
+[SIZE=4][B]Subtle Changes[/B][/SIZE]
+[LIST]
+[*][B]Per-Player Locale[/B]: Enabled by default. Players receive messages in their client language when a translation is available, falling back to English. See [B]Supported Languages[/B] below for the full list. Disable with [ICODE]PerPlayerLocale: false[/ICODE] in config.yml.
+[*][B]Action Bar Messages[/B]: You can now define a list of message keys that should be chosen to be shown in the action bar instead of chat.
+[*][B]Rate Limited Messages[/B]: Denials that repeat on their own — an arrow bouncing off a claimed decorated pot, a swing at a claimed animal, a piston placed outside a claim — are sent at most once per 10 seconds, counted separately for each message so one denial never hides another.
+[*]Resizing a claim now selects it and is accessible using common commands like [ICODE]/claim abandon[/ICODE] or [ICODE]/claim trust[/ICODE] during that resize session
+[*][ICODE]/restrictsubclaim[/ICODE] while standing in main claims now instantly restricts all subdivisions inside
+[*][ICODE]/trustlist[/ICODE] now shows inherited permissions
+[*]Manage trust uses [ICODE]/managetrust[/ICODE] and [ICODE]griefprevention.managetrust[/ICODE]. Permission-node trust uses [ICODE]/permissiontrust <permission> <access|container|build|manage>[/ICODE] or [ICODE]/aclaim trust permission <permission> <type>[/ICODE]. It requires [ICODE]griefprevention.permissiontrust[/ICODE], inherited by [ICODE]griefprevention.adminclaims[/ICODE]; bare dotted nodes and bracketed [ICODE][permission.node][/ICODE] targets are accepted.
+[*]Split the [ICODE]griefprevention.eavesdrop[/ICODE] permission to [ICODE]griefprevention.eavesdrop.pm[/ICODE] & [ICODE]griefprevention.eavesdrop.softmute[/ICODE] for more granular permission control
+[*]Various bug fixes and quality-of-life improvements
+[*]Full compatibility with original GriefPrevention features
+[*]Works with Spigot, Paper, Purpur, and Folia
+[*]Maintains all anti-grief protections
+[/LIST]
+
+[SIZE=5][B]Supported Languages[/B][/SIZE]
+GriefPrevention3D ships with translations for every language below. Set one for the whole server with [ICODE]Locale:[/ICODE] in config.yml, or leave [ICODE]PerPlayerLocale: true[/ICODE] and each player is served their own client language, falling back to English.
+[LIST]
+[*][ICODE]en[/ICODE] — English
+[*][ICODE]cs_CZ[/ICODE] — Czech
+[*][ICODE]de_DE[/ICODE] — German
+[*][ICODE]es[/ICODE] — Spanish
+[*][ICODE]fr_FR[/ICODE] — French
+[*][ICODE]ja_JP[/ICODE] — Japanese
+[*][ICODE]id_ID[/ICODE] — Indonesian (Bahasa Indonesia)
+[*][ICODE]ms_MY[/ICODE] — Malay
+[*][ICODE]pl_PL[/ICODE] — Polish
+[*][ICODE]pt_BR[/ICODE] — Portuguese (Brazil)
+[*][ICODE]ru_RU[/ICODE] — Russian
+[*][ICODE]tr_TR[/ICODE] — Turkish
+[*][ICODE]uk_UA[/ICODE] — Ukrainian
+[*][ICODE]zh_CN[/ICODE] — Chinese (Simplified)
+[*][ICODE]en_PT[/ICODE] — Pirate Speak
+[/LIST]
+See the [URL='https://github.com/castledking/GriefPrevention3D/wiki/Locale']Locale guide[/URL] for how to customise messages or add a language of your own.
+
+[SIZE=5][B]Supported Platforms: Spigot, Paper, Purpur, and Folia.[/B][/SIZE]
+[B]GriefPrevention3D targets and supports 1.8 - latest available version of these platforms.[/B]
+
+[SIZE=5][B]Download[/B][/SIZE]
+[B][URL='https://github.com/castledking/GriefPrevention3D/releases']⬇ Download the GriefPrevention3D.jar plugin here.[/URL][/B]
+
+[SIZE=5][B]Documentation[/B][/SIZE]
+For usage instructions, see the official [URL='https://github.com/castledking/GriefPrevention3D/wiki']GriefPrevention3D Documentation[/URL].
+
+[SIZE=5][B]Addons[/B][/SIZE]
+[B][URL='https://r.griefprevention.com/addons']Addons[/URL] provide additional features to GriefPrevention. Some of these addons are listed in [URL='https://r.griefprevention.com/addons']GitHub Discussions[/URL][/B]
+
+[SIZE=5][B]Support[/B][/SIZE]
+- [URL='https://github.com/castledking/GriefPrevention3D/wiki'] Documentation[/URL] - Learn how GriefPrevention3D works. Contains answers to most questions.
+- [URL='https://github.com/castledking/GriefPrevention3D/issues']Issue Tracker[/URL] - Report problems or bugs on the issue tracker. Check if someone else reported your issue before posting.
+- [URL='https://github.com/castledking/GriefPrevention3D/discussions']GitHub Discussions[/URL] - New ideas, feature requests, or other general discussions.
+- [URL='https://discord.com/invite/pCKdCX6nYr']Discord Community[/URL] - Join in on community discussions, bugs and sneak peeks.
+
+[SIZE=5][B]Original Plugin[/B][/SIZE]
+This is a fork of [URL='https://www.spigotmc.org/resources/griefprevention.1884/']GriefPrevention[/URL] by RoboMWM.
+
+---
+
+[URL='https://bstats.org/plugin/bukkit/GriefPrevention-legacy'][IMG]https://bstats.org/signatures/bukkit/GriefPrevention-legacy.svg[/IMG][/URL]
