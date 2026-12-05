@@ -75,6 +75,7 @@ Players in that group will still have access to all other claim commands via `gr
 | `griefprevention.deleteclaims` | `op` | Delete and resize other players' claims. |
 | `griefprevention.deleteclaimsinworld` | `op` | Allows `/deleteclaimsinworld` and `/deleteuserclaimsinworld`. |
 | `griefprevention.transferclaim.others` | `op` | Allows `/transferclaim` in other players' claims. |
+| `griefprevention.transferplayer` | `op` | **GP3D addition.** Use `/aclaim transferplayer` to move one player's claims, trust and claim blocks to another. |
 | `griefprevention.adjustclaimblocks` | `op` | Adjust bonus claim blocks, set accrued blocks. |
 | `griefprevention.restorenature` | `op` | Allows `/restorenature`. |
 | `griefprevention.restorenatureaggressive` | `op` | Allows `/restorenatureaggressive` and `/restorenaturefill`. |
@@ -147,6 +148,7 @@ GP3D splits the single upstream `griefprevention.eavesdrop` permission into fine
 - `griefprevention.visualizenearbyclaims`
 - `griefprevention.overrideclaimcountlimit`
 - `griefprevention.transferclaim`
+- `griefprevention.transferplayer`
 - `griefprevention.claimslistother`
 - `griefprevention.separate`
 - `griefprevention.eavesdrop.signs`

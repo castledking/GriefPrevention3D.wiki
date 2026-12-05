@@ -10,6 +10,7 @@ You probably don't need to read this entire document just to get started with Gr
 - [Changing Player Claims](#changing-player-claims)
   - [Overriding](#overriding)
   - [Deleting and Resizing](#deleting-and-resizing)
+- [Moving a Player to a New Account](#moving-a-player-to-a-new-account)
 - [Creating Claims for Players](#creating-claims-for-players)
 - [Adjusting a Player's Claim Limit](#adjusting-a-players-claim-limit)
   - [Claim Count Limits](#claim-count-limits)
@@ -117,6 +118,31 @@ GP3D **does not** auto-remove claims for banned players because many servers hav
 Anyone with `griefprevention.deleteclaims` may resize another player's claim with the golden shovel as if it were their own. The owner's claim block total is adjusted accordingly. There is no separate resize permission because resize can effectively un-claim any block (same risk surface as delete).
 
 All deletions and resizes (except by the claim owner themselves) are logged.
+
+---
+
+## Moving a Player to a New Account
+
+**GP3D addition. Required permission:** `griefprevention.transferplayer`
+
+When a player loses their Minecraft account (for example, it was stolen) and comes back on a new one, move everything GriefPrevention knows about them in one step:
+
+```
+/aclaim transferplayer <old account> <new account>
+```
+
+This only shows what would move: the old account's claims, the claims it is trusted in, and its claim blocks. Run it again with `confirm` at the end to move it all:
+
+```
+/aclaim transferplayer <old account> <new account> confirm
+```
+
+- **Claims:** every claim the old account owns goes to the new account, with its subdivisions and trust lists. A plugin listening for claim transfers can refuse one; it then stays with the old account and the command says how many stayed.
+- **Trust:** wherever the old account is trusted in anyone's claim or subdivision, the new account takes its place, including manager, neighbor, PvP and PvE trust. Where a subdivision took away trust the old account inherited, it takes it away from the new account instead. If the new account was already trusted there, it keeps the stronger trust.
+- **Claim blocks:** the old account's accrued and bonus claim blocks are added to the new account's own. The new account keeps the blocks it already had, including its starting blocks; use `/aclaim blocks` to adjust if needed.
+- The old account ends with no claims, no trust and no claim blocks.
+
+Both accounts must have joined the server before, or you can use their UUIDs. The command works from the console and is logged as admin activity. If either account's saved data can't be read, nothing is moved. Ignore lists and soft-mutes are not moved.
 
 ---
 
