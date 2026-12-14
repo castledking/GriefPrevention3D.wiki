@@ -27,6 +27,7 @@
 - [Configuration](Configuration)
 - [Placeholders](Placeholders)
 - [API Documentation](API)
+- [Metrics (bStats)](Metrics)
 
 **Admin**
 - [Administrator's Guide](Administrator-Guide)
