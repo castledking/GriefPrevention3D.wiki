@@ -1,6 +1,16 @@
 # Metrics
 
-GriefPrevention3D reports anonymous usage statistics to [bStats](https://bstats.org) on Spigot, Paper, Purpur and Folia. Fabric and NeoForge send nothing.
+GriefPrevention3D reports anonymous usage statistics to two services:
+
+- **[bStats](https://bstats.org)** on Spigot, Paper, Purpur and Folia (all Java versions).
+- **[FastStats](https://faststats.dev)** on every loader — Bukkit-family (Java 17 or newer only),
+  Fabric, Quilt and NeoForge — into one project page broken down by platform.
+
+No player names, claim data, or other personal information is sent by either service. Settings are
+read on the server thread at startup and on `/gpreload` (and when visualization glow is toggled),
+so values can lag a config edit until the next reload or restart.
+
+## bStats
 
 The [Bukkit project](https://bstats.org/plugin/bukkit/GriefPrevention3D/36062) uses plugin ID
 `36062`. To opt out, set `enabled: false` in `plugins/bStats/config.yml` and restart. That turns off bStats for every plugin on the server.
@@ -13,6 +23,30 @@ aggregation.
 The custom charts below use **Simple pie**. The bStats project editor matches each chart ID to
 the same ID in the plugin. Settings charts show server configuration, and claim mode charts show
 whether each mode is configured for at least one world.
+
+## FastStats
+
+The [FastStats project](https://faststats.dev/project/griefprevention3d) receives data from all
+loaders under one token:
+
+- **Bukkit-family:** only on Java 17 or newer (the SDK is compiled for Java 17; older runtimes
+  report to bStats only). Config and opt-outs live in `plugins/faststats/config.properties`:
+  `enabled=false` turns FastStats off for every project using it, `submitMetrics=false` stops
+  metrics only, and `submitAdditionalMetrics=false` stops the custom settings below.
+- **Fabric, Quilt and NeoForge:** the shared config is `config/faststats/config.properties` in the
+  game directory, with the same opt-out keys. The adapters report the built-in metrics (servers,
+  players, Minecraft, loader and mod versions, online mode) plus the subset of the settings below
+  that exists on those loaders — Bukkit-only settings such as spam, siege, storage mode and ban
+  commands are not sent. On these loaders `bukkit_impl` reads `Fabric`, `Quilt` or `NeoForge`.
+
+FastStats supplies the same built-in breakdowns as bStats (servers, players, versions, platform,
+Java, OS), aggregated across loaders on the project page.
+
+Custom metrics use the **same IDs** as the bStats charts below, declared as data sources in the
+FastStats project settings with these types: boolean for every chart except `storage_mode`,
+`pistons_only_work_in_claims`, `claim_tool`, `claim_inspect_tool`, `bukkit_impl` and
+`build_version_format` (string), and `manual_delivery_delay` (number, seconds). The dashboard
+only stores a custom metric whose data source exists, so each ID needs a matching data source.
 
 ## Charts based on GriefPrevention legacy
 
