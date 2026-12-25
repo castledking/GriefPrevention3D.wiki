@@ -204,8 +204,9 @@ as a 1x1x1 — or the claim you selected by right-clicking one of its corners.
 ### Which side
 
 The side your line of sight hits. From outside a claim that is the side facing you; from inside, the side you are
-looking at. Right-clicking a corner first limits the resize to the sides meeting at that corner. On shaped claims the
-side is the segment you are standing in front of and facing, the same one `/expandclaim` moves.
+looking at. You can walk or fly around while resizing and aim at any other side: right-clicking a corner first only
+picks the claim. On shaped claims the side is the segment you are standing in front of and facing, the same one
+`/expandclaim` moves.
 
 ### Scrolling
 
